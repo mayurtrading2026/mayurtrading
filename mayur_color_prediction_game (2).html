@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google-site-verification" content="nDPJPkMzz7CaRaCms4ap7MtY0Cgz7xC1omfuBSps-2I" />
   <title>MAYUR WIN • Official Royal Color Prediction & Gaming Arena</title>
   <meta name="description" content="MAYUR WIN by Mayur Trading — Official 30s & 1-Min Color Prediction, Aviator Crash, Mines Diamond Hunt, Dragon vs Tiger & Royal Dice Gaming Arena with Instant UPI Clearing." />
   <meta name="keywords" content="Mayur Win, Mayur Trading, Color Prediction Game, Win Go 30s, Aviator Game India, Mines Game, Dragon vs Tiger, Mayur Trading 2026" />
@@ -1118,22 +1119,6 @@
       updateDynamicQrForAmount();
       await broadcastCloudEvent('CONFIG_UPDATE', { upiId: state.upiId, customQrDataUrl: '' });
       showToast('Reset to auto-generated QR for all players!');
-    }
-
-    async function saveAdminUpiSettings() {
-      const u = document.getElementById('adm-upi-input').value.trim();
-      if (u) state.upiId = u;
-      if (state.pendingQrUpload) { state.customQrDataUrl = state.pendingQrUpload; state.pendingQrUpload = ''; }
-      saveState();
-      await broadcastCloudEvent('CONFIG_UPDATE', { upiId: state.upiId, customQrDataUrl: state.customQrDataUrl });
-      showToast('Live UPI & QR updated for ALL players globally!');
-    }
-
-    async function clearAdminQr() {
-      state.customQrDataUrl = ''; state.pendingQrUpload = '';
-      saveState();
-      await broadcastCloudEvent('CONFIG_UPDATE', { upiId: state.upiId, customQrDataUrl: '' });
-      showToast('Reset to auto-generated QR!');
     }
 
     async function saveAdminNextNumber() {
