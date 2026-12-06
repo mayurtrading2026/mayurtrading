@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google-site-verification" content="nDPJPkMzz7CaRaCms4ap7MtY0Cgz7xC1omfuBSps-2I" />
+  <title>24/7 CLUB • Royal 3D Casino & Teen Patti Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: radial-gradient(ellipse at top, #5B189A 0%, #240046 52%, #10002B 100%);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .font-royal { font-family: 'Cinzel', serif; }
+    .font-tech { font-family: 'Orbitron', sans-serif; }
+    .casino-stage-bg {
+      background:
+        radial-gradient(circle at 50% 88%, rgba(217, 70, 239, 0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #3C096C 0%, #240046 55%, #120024 100%);
+    }
+    .gold-rim-btn {
+      background: linear-gradient(180deg, #FEF08A 0%, #F59E0B 55%, #B45309 100%);
+      color: #1E0736;
+      border: 1.5px solid #FEF9C3;
+      box-shadow: 0 5px 15px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .shop-pink-btn {
+      background: linear-gradient(180deg, #F472B6 0%, #DB2777 50%, #9D174D 100%);
+      border: 2px solid #FDE047;
+      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.6);
+    }
+    .medallion-card {
+      background: radial-gradient(circle at 30% 25%, #7B2CBF 0%, #3C096C 68%, #10002B 100%);
+      border: 2.5px solid #E0AAFF;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65), inset 0 2px 8px rgba(255, 255, 255, 0.3);
+      transition: transform 0.18s ease;
+    }
+    .medallion-card:active { transform: scale(0.94); }
+    .chip-btn {
+      border-radius: 9999px;
+      border: 2.5px dashed #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6), inset 0 0 8px rgba(0,0,0,0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chip-selected {
+      transform: translateY(-5px) scale(1.12);
+      box-shadow: 0 0 18px #FDE047, 0 6px 14px rgba(0,0,0,0.8);
+      border-style: solid;
+      border-color: #FEF08A;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatMedallion {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes spinHalo {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes cardFlipIn {
+      0% { transform: rotateY(90deg) scale(0.7); opacity: 0.2; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes chipDropBounce {
+      0% { transform: translateY(-18px) scale(1.4); opacity: 0; }
+      70% { transform: translateY(2px) scale(0.95); opacity: 1; }
+      100% { transform: translateY(0px) scale(1); opacity: 1; }
+    }
+    @keyframes jackpotCoinShower {
+      0% { transform: translateY(-30px) rotate(0deg) scale(0.6); opacity: 1; }
+      100% { transform: translateY(260px) rotate(540deg) scale(1.2); opacity: 0; }
+    }
+    @keyframes diceTumble3D {
+      0% { transform: rotateX(0deg) rotateY(0deg) scale(1); }
+      50% { transform: rotateX(360deg) rotateY(180deg) scale(1.25); }
+      100% { transform: rotateX(720deg) rotateY(360deg) scale(1); }
+    }
+    .medallion-float { animation: floatMedallion 2.8s ease-in-out infinite; }
+    .halo-spin { animation: spinHalo 8s linear infinite; }
+    .card-flip-anim { animation: cardFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .chip-drop-anim { animation: chipDropBounce 0.32s ease-out forwards; }
+    .dice-tumble-anim { animation: diceTumble3D 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .coin-particle {
+      position: fixed;
+      top: 10%;
+      z-index: 150;
+      pointer-events: none;
+      animation: jackpotCoinShower 1.4s ease-in forwards;
+    }
+    .track-cell-active {
+      background: linear-gradient(135deg, #FEF08A, #F59E0B) !important;
+      color: #10002B !important;
+      transform: scale(1.16);
+      box-shadow: 0 0 22px #FDE047;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- Toast Banner -->
+  <div id="toast-box" class="fixed top-3 left-1/2 -translate-x-1/2 z-[140] hidden max-w-sm w-[92%] bg-[#180430]/95 border-2 border-amber-400 text-amber-200 px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-extrabold backdrop-blur-md">
+    <i class="fa-solid fa-crown text-amber-400 text-sm shrink-0"></i>
+    <span id="toast-msg" class="leading-snug">Notification</span>
+  </div>
+
+  <!-- Responsive Casino App Container -->
+  <div class="w-full max-w-xl min-h-screen casino-stage-bg border-x border-purple-400/25 shadow-[0_0_80px_rgba(157,78,221,0.4)] relative flex flex-col">
+
+    <!-- ===================================== -->
+    <!-- 1. ROYAL CASINO LOGIN / REGISTER      -->
+    <!-- ===================================== -->
+    <div id="auth-screen" class="min-h-screen flex flex-col justify-between p-5">
+      <div class="text-center pt-4 space-y-2">
+        <div class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-amber-300 via-pink-500 to-cyan-400 shadow-[0_0_35px_rgba(251,191,36,0.65)]">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=85" onerror="this.src='https://placehold.co/200x200/3C096C/FDE047?text=VIP8'" alt="24/7 Club VIP Hostess" class="w-full h-full rounded-full object-cover object-top" />
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300 text-amber-300 font-tech text-[10px] font-black">
+          <i class="fa-solid fa-crown"></i> VIP 8 ROYAL EDITION
+        </div>
+        <h1 class="font-royal text-3xl font-black text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-orange-500 drop-shadow">24/7 CLUB</h1>
+        <p class="text-xs font-bold text-purple-200">Car Roulette • Dragon vs Tiger • Crash Rocket • Mines • Teen Patti</p>
+      </div>
+
+      <div class="bg-[#1B0636]/90 border-2 border-amber-400/50 rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 bg-[#0F0221] p-1 rounded-2xl border border-purple-500/30">
+          <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs font-black gold-rim-btn">Player Login</button>
+          <button type="button" id="auth-tab-reg" onclick="switchAuthTab('reg')" class="py-2 rounded-xl text-xs font-extrabold text-purple-200">New Player ID</button>
+        </div>
+
+        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-3">
+          <input id="login-phone" type="tel" maxlength="10" required placeholder="10-Digit Mobile Number" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none focus:border-amber-400" />
+          <input id="login-pass" type="password" required placeholder="Enter Password" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none focus:border-amber-400" />
+          <button type="submit" class="w-full py-3.5 rounded-2xl gold-rim-btn font-black text-sm shadow-lg active:scale-95 transition">
+            ENTER CASINO LOBBY <i class="fa-solid fa-play ml-1"></i>
+          </button>
+        </form>
+
+        <form id="form-reg" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+          <input id="reg-name" type="text" required placeholder="Enter Player Name" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-4 py-2.5 text-sm font-bold text-white outline-none focus:border-amber-400" />
+          <input id="reg-phone" type="tel" maxlength="10" required placeholder="10-Digit Mobile Number" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-4 py-2.5 text-sm font-bold text-white outline-none focus:border-amber-400" />
+          <input id="reg-pass" type="password" required placeholder="Create Password" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-4 py-2.5 text-sm font-bold text-white outline-none focus:border-amber-400" />
+          <input id="reg-ref" type="text" placeholder="Invite / Referral Code (Optional)" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-4 py-2.5 text-sm font-bold uppercase text-white outline-none focus:border-amber-400" />
+          <button type="submit" class="w-full py-3.5 rounded-2xl shop-pink-btn text-white font-black text-sm shadow-lg active:scale-95 transition">
+            CREATE VIP ACCOUNT <i class="fa-solid fa-sparkles ml-1"></i>
+          </button>
+        </form>
+      </div>
+
+      <p class="text-center text-[10px] text-purple-200/70 pb-2">24/7 Club Official • Instant UPI Shop • Fast Withdrawal (निकासी)</p>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- 2. MAIN CASINO LOBBY & GAME ARENA     -->
+    <!-- ===================================== -->
+    <div id="app-shell" class="hidden flex-1 flex flex-col pb-24">
+
+      <!-- TOP ROYAL CASINO HUD BAR -->
+      <header class="px-3 pt-3 pb-2.5 bg-gradient-to-b from-[#1A0436] to-[#2B0954] border-b-2 border-amber-400/50 shadow-xl space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Left: Support, Setting, VIP8 Badge & Player Avatar/ID -->
+          <div class="flex items-center gap-2 min-w-0">
+            <button onclick="openChatModal()" class="flex flex-col items-center text-[8px] font-black text-amber-300 shrink-0">
+              <span class="w-8 h-8 rounded-full bg-gradient-to-b from-amber-300 to-amber-600 text-purple-950 flex items-center justify-center text-sm shadow border border-white"><i class="fa-solid fa-headset"></i></span>
+              <span>SUPPORT</span>
+            </button>
+            <button onclick="openAdminGate()" class="flex flex-col items-center text-[8px] font-black text-cyan-300 shrink-0">
+              <span class="w-8 h-8 rounded-full bg-gradient-to-b from-blue-400 to-indigo-700 text-white flex items-center justify-center text-sm shadow border border-white"><i class="fa-solid fa-gear"></i></span>
+              <span>ADMIN</span>
+            </button>
+            <div class="flex items-center gap-1.5 bg-[#120226]/90 border border-pink-400/50 rounded-full pr-2.5 pl-1 py-0.5 min-w-0">
+              <div class="relative w-9 h-9 shrink-0">
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/80x80/3C096C/FDE047?text=VIP'" alt="Avatar" class="w-9 h-9 rounded-full object-cover object-top border-2 border-amber-400" />
+                <span class="absolute -bottom-1 inset-x-0 text-center bg-amber-400 text-purple-950 text-[7px] font-black rounded px-0.5">VIP8</span>
+              </div>
+              <div class="min-w-0">
+                <p id="hdr-player-name" class="text-[11px] font-black text-white truncate">Player</p>
+                <p class="text-[9px] font-mono text-amber-300 truncate">ID:<span id="hdr-uid">5045951</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: BALANCE + Gold Plus (+) Deposit Button -->
+          <div class="flex items-center gap-1.5 bg-[#0F0221] border-2 border-amber-400/70 rounded-full pl-3 pr-1 py-1 shadow-lg shrink-0">
+            <div>
+              <p class="text-[8px] font-black text-amber-300 uppercase leading-none">BALANCE</p>
+              <p class="font-tech text-xs font-black text-white leading-tight mt-0.5">₹<span id="hdr-balance">0.00</span></p>
+            </div>
+            <button onclick="openRechargeModal()" class="w-8 h-8 rounded-full gold-rim-btn flex items-center justify-center text-sm font-black shadow active:scale-90 transition">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Big Win Announcement Banner + Online Players -->
+        <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-[#140329] via-[#4A0E78] to-[#140329] border border-amber-400/40 rounded-full px-3 py-1">
+          <div class="flex items-center gap-1.5 text-[10px] font-extrabold text-amber-200 truncate">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+            <span id="live-bigwin-banner" class="truncate">🏆 U3221633 • Dragon vs Tiger Big Win ₹10,200</span>
+          </div>
+          <span class="text-[9px] font-tech font-black text-emerald-300 shrink-0"><i class="fa-solid fa-users mr-1"></i><span id="live-online-count">24,890</span></span>
+        </div>
+      </header>
+
+      <!-- ===================================== -->
+      <!-- LOBBY MEDALLION STAGE                 -->
+      <!-- ===================================== -->
+      <section id="lobby-home-view" class="px-3 pt-2.5 space-y-3">
+        <!-- Category Pills -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="filterGameLobby('all')" id="cat-btn-all" class="px-3.5 py-1.5 rounded-full text-[11px] font-black gold-rim-btn shrink-0">
+            <i class="fa-solid fa-border-all mr-1"></i>All Games
+          </button>
+          <button onclick="filterGameLobby('multiplayer')" id="cat-btn-multiplayer" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#1E053B] border border-purple-400/35 text-purple-200 shrink-0">
+            <i class="fa-solid fa-users mr-1"></i>Multiplayer
+          </button>
+          <button onclick="filterGameLobby('skill')" id="cat-btn-skill" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#1E053B] border border-purple-400/35 text-purple-200 shrink-0">
+            <i class="fa-solid fa-spade mr-1"></i>Skill & Cards
+          </button>
+          <button onclick="filterGameLobby('slots')" id="cat-btn-slots" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#1E053B] border border-purple-400/35 text-purple-200 shrink-0">
+            <i class="fa-solid fa-dice mr-1"></i>Slots & Crash
+          </button>
+        </div>
+
+        <!-- 3D Medallion Game Icons Grid -->
+        <div id="lobby-games-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- FULL-SCREEN INTERACTIVE GAME ARENAS   -->
+      <!-- ===================================== -->
+      <section id="fullscreen-game-view" class="hidden px-3 pt-2.5 space-y-2.5">
+        <!-- Top Game Room Bar -->
+        <div class="flex items-center justify-between bg-[#180430] border border-amber-400/50 rounded-2xl px-3 py-2">
+          <button onclick="backToGameLobby()" class="px-3 py-1.5 rounded-xl gold-rim-btn text-[11px] font-black flex items-center gap-1">
+            <i class="fa-solid fa-arrow-left"></i> Lobby
+          </button>
+          <h3 id="fs-game-title" class="font-royal text-sm font-black text-amber-300 truncate px-2">Car Roulette</h3>
+          <span class="px-2.5 py-1 rounded-xl bg-black/50 border border-amber-400/40 font-tech text-[10px] font-black text-white">₹<span id="fs-live-bal">0</span></span>
+        </div>
+
+        <!-- GAME 1: CAR ROULETTE -->
+        <div id="engine-carroulette" class="hidden space-y-2.5">
+          <div class="bg-gradient-to-b from-[#3B125E] to-[#1A0533] border-2 border-amber-400/70 rounded-3xl p-3 shadow-2xl space-y-2.5">
+            <div class="flex items-center justify-between text-[10px] font-black px-1">
+              <span class="text-amber-300">Total Bet: <strong id="car-total-bet" class="text-white font-tech">0</strong></span>
+              <span id="car-round-status" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300">Place Chips & Spin!</span>
+              <span class="text-cyan-300">Win: <strong id="car-last-win" class="text-amber-300 font-tech">0</strong></span>
+            </div>
+            <div id="car-oval-ring" class="grid grid-cols-8 gap-1 bg-[#140326] p-2 rounded-2xl border-2 border-amber-400/60"></div>
+            <div class="grid grid-cols-4 gap-1.5" id="car-bet-boxes"></div>
+            <div class="flex items-center gap-1.5 bg-[#0F0221] border border-amber-400/35 rounded-xl px-2.5 py-1.5 overflow-x-auto no-scrollbar">
+              <span class="text-[9px] font-black text-amber-300 uppercase shrink-0">Record:</span>
+              <div id="car-record-strip" class="flex gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 2: DRAGON VS TIGER -->
+        <div id="engine-cards" class="hidden space-y-2.5">
+          <div class="rounded-3xl p-3 bg-gradient-to-b from-[#172554] via-[#1E1B4B] to-[#0F172A] border-2 border-amber-400/70 shadow-2xl space-y-2.5">
+            <div class="flex items-center justify-between px-2">
+              <div class="text-center">
+                <span class="text-3xl">🐉</span>
+                <p class="text-[10px] font-black text-sky-300 uppercase">DRAGON</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <div id="dvt-dragon-card" class="w-12 h-16 rounded-xl bg-white text-blue-700 border-2 border-amber-400 font-tech text-xl font-black flex items-center justify-center shadow-lg">?</div>
+                <span class="font-royal text-lg font-black text-amber-400">VS</span>
+                <div id="dvt-tiger-card" class="w-12 h-16 rounded-xl bg-white text-rose-600 border-2 border-amber-400 font-tech text-xl font-black flex items-center justify-center shadow-lg">?</div>
+              </div>
+              <div class="text-center">
+                <span class="text-3xl">🐅</span>
+                <p class="text-[10px] font-black text-amber-400 uppercase">TIGER</p>
+              </div>
+            </div>
+
+            <div id="dvt-road-strip" class="flex gap-1 overflow-x-auto no-scrollbar bg-black/40 p-1.5 rounded-xl border border-amber-400/25"></div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="placeDvtChipBet('Dragon')" class="relative h-32 rounded-2xl bg-gradient-to-b from-blue-600/80 to-indigo-950 border-2 border-sky-400 p-2 flex flex-col items-center justify-between active:scale-95 transition">
+                <span class="font-tech text-xs font-black text-amber-300">₹<span id="dvt-bet-dragon">0</span></span>
+                <div id="dvt-chips-dragon" class="flex flex-wrap justify-center gap-0.5 max-h-12 overflow-hidden"></div>
+                <div class="text-center">
+                  <p class="text-xs font-black text-white">Dragon</p>
+                  <p class="text-[9px] font-bold text-sky-200">1 : 1</p>
+                </div>
+              </button>
+
+              <button onclick="placeDvtChipBet('Tie')" class="relative h-32 rounded-2xl bg-gradient-to-b from-emerald-600/80 to-emerald-950 border-2 border-emerald-400 p-2 flex flex-col items-center justify-between active:scale-95 transition">
+                <span class="font-tech text-xs font-black text-amber-300">₹<span id="dvt-bet-tie">0</span></span>
+                <div id="dvt-chips-tie" class="flex flex-wrap justify-center gap-0.5 max-h-12 overflow-hidden"></div>
+                <div class="text-center">
+                  <p class="text-xs font-black text-white">Tie</p>
+                  <p class="text-[9px] font-bold text-emerald-200">8 : 1</p>
+                </div>
+              </button>
+
+              <button onclick="placeDvtChipBet('Tiger')" class="relative h-32 rounded-2xl bg-gradient-to-b from-amber-600/80 to-orange-950 border-2 border-amber-400 p-2 flex flex-col items-center justify-between active:scale-95 transition">
+                <span class="font-tech text-xs font-black text-amber-200">₹<span id="dvt-bet-tiger">0</span></span>
+                <div id="dvt-chips-tiger" class="flex flex-wrap justify-center gap-0.5 max-h-12 overflow-hidden"></div>
+                <div class="text-center">
+                  <p class="text-xs font-black text-white">Tiger</p>
+                  <p class="text-[9px] font-bold text-amber-200">1 : 1</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 3: CRASH ROCKET GRAPH -->
+        <div id="engine-crash" class="hidden space-y-2.5">
+          <div class="rounded-3xl p-3 bg-gradient-to-b from-[#0C2461] to-[#06112E] border-2 border-cyan-400/60 shadow-2xl space-y-2.5">
+            <div id="crash-history-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar text-[10px] font-tech font-black">
+              <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300">1.08x</span>
+              <span class="px-2 py-0.5 rounded-lg bg-pink-500/25 text-pink-300">2.22x</span>
+              <span class="px-2 py-0.5 rounded-lg bg-pink-500/25 text-pink-300">3.55x</span>
+              <span class="px-2 py-0.5 rounded-lg bg-amber-500/25 text-amber-300">11.00x</span>
+            </div>
+
+            <div class="relative h-52 rounded-2xl bg-[#071842] border border-cyan-400/40 overflow-hidden flex items-center justify-center">
+              <canvas id="crash-graph-canvas" class="absolute inset-0 w-full h-full"></canvas>
+              <div class="relative z-10 text-center">
+                <div class="text-3xl mb-1" id="crash-rocket-icon">🚀</div>
+                <div class="px-4 py-1 rounded-xl bg-emerald-600/90 border border-emerald-300 inline-block">
+                  <span id="aviator-multiplier" class="font-tech text-3xl font-black text-white">1.00x</span>
+                </div>
+                <p id="aviator-status-text" class="text-xs font-extrabold text-cyan-200 mt-1">Select Chip & Tap Guess / Launch!</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-[#08122E] border border-cyan-400/35 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                <span class="text-cyan-300 font-bold">Auto Cashout:</span>
+                <input id="aviator-auto-cashout" type="number" step="0.1" min="1.2" placeholder="2.0x" class="w-16 bg-transparent text-right font-tech font-black text-amber-300 outline-none" />
+              </div>
+              <button id="aviator-action-btn" onclick="handleAviatorButton()" class="px-6 py-2.5 rounded-xl bg-emerald-600 border-2 border-emerald-300 text-white font-black text-sm shadow-lg active:scale-95 transition">
+                GUESS (₹<span id="crash-chip-label">10</span>)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 4: TREASURE MINES -->
+        <div id="engine-mines" class="hidden space-y-2.5">
+          <div class="rounded-3xl p-3 bg-gradient-to-b from-[#1E3A8A] to-[#0F172A] border-2 border-amber-400/60 shadow-2xl space-y-2.5">
+            <div class="grid grid-cols-5 gap-1 text-center">
+              <div class="bg-blue-950/80 border border-amber-400/40 rounded-xl py-1">
+                <p class="text-xs">💰</p>
+                <p class="font-tech text-[9px] font-black text-amber-300">1.12x</p>
+              </div>
+              <div class="bg-blue-950/80 border border-amber-400/40 rounded-xl py-1">
+                <p class="text-xs">💰</p>
+                <p class="font-tech text-[9px] font-black text-amber-300">1.26x</p>
+              </div>
+              <div class="bg-blue-950/80 border border-amber-400/40 rounded-xl py-1">
+                <p class="text-xs">💰</p>
+                <p class="font-tech text-[9px] font-black text-amber-300">1.42x</p>
+              </div>
+              <div class="bg-blue-950/80 border border-amber-400/40 rounded-xl py-1">
+                <p class="text-xs">💰</p>
+                <p class="font-tech text-[9px] font-black text-amber-300">1.60x</p>
+              </div>
+              <div class="bg-blue-950/80 border border-amber-400/40 rounded-xl py-1">
+                <p class="text-xs">🧰</p>
+                <p class="font-tech text-[9px] font-black text-emerald-300">2.00x+</p>
+              </div>
+            </div>
+
+            <div id="mines-grid" class="grid grid-cols-5 gap-1.5 bg-[#0B1536] p-2 rounded-2xl border border-amber-400/40"></div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-emerald-950/80 border border-emerald-400/50 rounded-xl p-2 text-center">
+                <p class="text-[9px] font-bold text-emerald-200 uppercase">Next Winning Amount</p>
+                <p id="mines-win-badge" class="font-tech text-sm font-black text-amber-300">₹0</p>
+              </div>
+              <button id="mines-main-btn" onclick="handleMinesMainButton()" class="rounded-xl gold-rim-btn font-black text-sm shadow-lg active:scale-95 transition">
+                BET & START
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 5: WIN GO -->
+        <div id="engine-wingo" class="hidden space-y-2.5">
+          <div class="bg-gradient-to-b from-[#2A0845] to-[#120322] border-2 border-amber-400/70 rounded-3xl p-3.5 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-amber-300">Live 30s Color & Number Arena</span>
+              <span id="wingo-countdown" class="font-tech text-xl font-black text-emerald-400">00:30</span>
+            </div>
+            <div id="wingo-history-orbs" class="flex gap-1.5 overflow-x-auto no-scrollbar bg-black/40 p-2 rounded-xl border border-amber-400/25"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="playQuickChipWingo('Green', 2)" class="py-3 rounded-2xl bg-gradient-to-b from-emerald-500 to-emerald-700 border-2 border-emerald-200 font-black text-xs shadow-lg active:scale-95 transition">GREEN (2x)</button>
+              <button onclick="playQuickChipWingo('Violet', 4.5)" class="py-3 rounded-2xl bg-gradient-to-b from-purple-500 to-purple-800 border-2 border-purple-200 font-black text-xs shadow-lg active:scale-95 transition">VIOLET (4.5x)</button>
+              <button onclick="playQuickChipWingo('Red', 2)" class="py-3 rounded-2xl bg-gradient-to-b from-rose-500 to-rose-700 border-2 border-rose-200 font-black text-xs shadow-lg active:scale-95 transition">RED (2x)</button>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button onclick="playQuickChipWingo('0', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-purple-600 to-rose-600 border-2 border-amber-300 font-tech font-black shadow">0</button>
+              <button onclick="playQuickChipWingo('1', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-800 border-2 border-amber-300 font-tech font-black shadow">1</button>
+              <button onclick="playQuickChipWingo('2', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-rose-500 to-rose-800 border-2 border-amber-300 font-tech font-black shadow">2</button>
+              <button onclick="playQuickChipWingo('3', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-800 border-2 border-amber-300 font-tech font-black shadow">3</button>
+              <button onclick="playQuickChipWingo('4', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-rose-500 to-rose-800 border-2 border-amber-300 font-tech font-black shadow">4</button>
+              <button onclick="playQuickChipWingo('5', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-purple-600 to-emerald-600 border-2 border-amber-300 font-tech font-black shadow">5</button>
+              <button onclick="playQuickChipWingo('6', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-rose-500 to-rose-800 border-2 border-amber-300 font-tech font-black shadow">6</button>
+              <button onclick="playQuickChipWingo('7', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-800 border-2 border-amber-300 font-tech font-black shadow">7</button>
+              <button onclick="playQuickChipWingo('8', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-rose-500 to-rose-800 border-2 border-amber-300 font-tech font-black shadow">8</button>
+              <button onclick="playQuickChipWingo('9', 9)" class="py-2.5 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-800 border-2 border-amber-300 font-tech font-black shadow">9</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 6: 3D TEEN PATTI & ANDAR BAHAR -->
+        <div id="engine-teenpatti" class="hidden space-y-2.5">
+          <div class="rounded-3xl p-3.5 bg-gradient-to-b from-[#064E3B] via-[#065F46] to-[#022C22] border-4 border-amber-400/80 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between text-[10px] font-black text-amber-300">
+              <span>♠️ ROYAL TEEN PATTI 3D TABLE</span>
+              <span id="tp-status-badge" class="px-2.5 py-0.5 rounded-full bg-black/50 border border-amber-300">Choose Side & Deal</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center bg-black/25 p-2.5 rounded-2xl border border-amber-400/30">
+              <div>
+                <p class="text-[10px] font-black text-cyan-300 mb-1">YOUR HAND</p>
+                <div id="tp-player-cards" class="flex justify-center gap-1">
+                  <div class="w-10 h-14 rounded-lg bg-white text-slate-900 border-2 border-amber-400 font-tech text-xs font-black flex items-center justify-center shadow">A♠</div>
+                  <div class="w-10 h-14 rounded-lg bg-white text-rose-600 border-2 border-amber-400 font-tech text-xs font-black flex items-center justify-center shadow">K♥</div>
+                  <div class="w-10 h-14 rounded-lg bg-white text-slate-900 border-2 border-amber-400 font-tech text-xs font-black flex items-center justify-center shadow">Q♣</div>
+                </div>
+              </div>
+              <div>
+                <p class="text-[10px] font-black text-amber-300 mb-1">DEALER HAND</p>
+                <div id="tp-dealer-cards" class="flex justify-center gap-1">
+                  <div class="w-10 h-14 rounded-lg bg-purple-900 text-amber-300 border-2 border-amber-400 font-tech text-xs font-black flex items-center justify-center shadow">?</div>
+                  <div class="w-10 h-14 rounded-lg bg-purple-900 text-amber-300 border-2 border-amber-400 font-tech text-xs font-black flex items-center justify-center shadow">?</div>
+                  <div class="w-10 h-14 rounded-lg bg-purple-900 text-amber-300 border-2 border-amber-400 font-tech text-xs font-black flex items-center justify-center shadow">?</div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="playTeenPattiRound('Player')" class="py-3 rounded-2xl bg-sky-600 border-2 border-sky-300 font-black text-xs shadow-lg active:scale-95 transition">PLAYER (2x)</button>
+              <button onclick="playTeenPattiRound('Trail')" class="py-3 rounded-2xl bg-amber-500 text-slate-950 border-2 border-white font-black text-xs shadow-lg active:scale-95 transition">PAIR+ (5x)</button>
+              <button onclick="playTeenPattiRound('Dealer')" class="py-3 rounded-2xl bg-rose-600 border-2 border-rose-300 font-black text-xs shadow-lg active:scale-95 transition">BANKER (2x)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 7: 7 UP DOWN 3D DICE & 777 SLOTS -->
+        <div id="engine-dice777" class="hidden space-y-2.5">
+          <div class="rounded-3xl p-3.5 bg-gradient-to-b from-[#4C1D95] to-[#1E1B4B] border-2 border-amber-400/80 shadow-2xl space-y-3 text-center">
+            <p class="font-royal text-xs font-black text-amber-300">🎲 3D GOLDEN DICE & 777 JACKPOT REELS</p>
+            <div class="flex items-center justify-center gap-4 py-2">
+              <div id="dice-3d-1" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-200 to-amber-500 text-purple-950 border-2 border-white font-tech text-3xl font-black flex items-center justify-center shadow-xl">6</div>
+              <div id="dice-3d-2" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-200 to-amber-500 text-purple-950 border-2 border-white font-tech text-3xl font-black flex items-center justify-center shadow-xl">1</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="playSevenUpDown('DOWN')" class="py-3 rounded-2xl bg-sky-600 border-2 border-sky-300 font-black text-xs shadow-lg active:scale-95 transition">2 - 6 DOWN (2x)</button>
+              <button onclick="playSevenUpDown('SEVEN')" class="py-3 rounded-2xl gold-rim-btn font-black text-xs shadow-lg active:scale-95 transition">LUCKY 7 (5x)</button>
+              <button onclick="playSevenUpDown('UP')" class="py-3 rounded-2xl bg-rose-600 border-2 border-rose-300 font-black text-xs shadow-lg active:scale-95 transition">8 - 12 UP (2x)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNIVERSAL CASINO CHIP TRAY -->
+        <div class="bg-[#16032E] border-2 border-amber-400/50 rounded-2xl p-2.5 flex items-center justify-between gap-1.5 shadow-xl">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+            <button onclick="selectCasinoChip(10)" id="chip-10" class="chip-btn chip-selected w-10 h-10 bg-emerald-600 text-white font-tech text-[10px] font-black shrink-0">10</button>
+            <button onclick="selectCasinoChip(50)" id="chip-50" class="chip-btn w-10 h-10 bg-sky-600 text-white font-tech text-[10px] font-black shrink-0">50</button>
+            <button onclick="selectCasinoChip(100)" id="chip-100" class="chip-btn w-10 h-10 bg-purple-600 text-white font-tech text-[10px] font-black shrink-0">100</button>
+            <button onclick="selectCasinoChip(500)" id="chip-500" class="chip-btn w-10 h-10 bg-rose-600 text-white font-tech text-[10px] font-black shrink-0">500</button>
+            <button onclick="selectCasinoChip(1000)" id="chip-1000" class="chip-btn w-10 h-10 bg-amber-600 text-white font-tech text-[9px] font-black shrink-0">1K</button>
+            <button onclick="selectCasinoChip(5000)" id="chip-5000" class="chip-btn w-10 h-10 bg-red-800 text-amber-200 font-tech text-[9px] font-black shrink-0">5K</button>
+          </div>
+          <button id="universal-rebet-btn" onclick="triggerPrimaryGameAction()" class="px-4 py-2.5 rounded-xl bg-emerald-600 border-2 border-emerald-300 text-white font-black text-xs shrink-0 shadow active:scale-95 transition">
+            SPIN / DEAL
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- BOTTOM CASINO BAR                     -->
+      <!-- ===================================== -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-xl bg-gradient-to-t from-[#140229] via-[#26074A] to-[#3B0D70] border-t-2 border-amber-400/70 px-2.5 py-1.5 flex items-center justify-between z-40 shadow-[0_-10px_25px_rgba(0,0,0,0.8)]">
+        <button onclick="openModal('modal-refer')" class="flex flex-col items-center text-[9px] font-black text-amber-200">
+          <span class="text-base">🎁</span>
+          <span>Refer&Earn</span>
+        </button>
+        <button onclick="openChatModal()" class="flex flex-col items-center text-[9px] font-black text-amber-200">
+          <span class="text-base">✉️</span>
+          <span>Mail</span>
+        </button>
+        <button onclick="openBankModal()" class="flex flex-col items-center text-[9px] font-black text-amber-200">
+          <span class="text-base">🔐</span>
+          <span>Safe / Bank</span>
+        </button>
+        <button onclick="openWithdrawModal()" class="flex flex-col items-center text-[9px] font-black text-emerald-300">
+          <span class="text-base">💰</span>
+          <span>निकासी</span>
+        </button>
+        <button onclick="openRechargeModal()" class="px-4 py-1.5 rounded-2xl shop-pink-btn flex items-center gap-1.5 text-white font-black text-xs shadow-lg active:scale-95 transition">
+          <span class="text-base">🏪</span>
+          <span>SHOP</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- MODALS (SHOP DEPOSIT, निकासी, REFER, ADMIN) -->
+    <!-- ===================================== -->
+
+    <!-- SHOP / Instant Deposit Modal -->
+    <div id="modal-recharge" class="fixed inset-0 bg-black/85 z-50 hidden flex items-end sm:items-center justify-center p-3">
+      <div class="bg-[#1C0638] border-2 border-amber-400 rounded-3xl w-full max-w-sm p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-purple-500/30 pb-2">
+          <div>
+            <h3 class="text-sm font-black text-amber-300">🏪 VIP COIN SHOP (UPI / QR)</h3>
+            <p id="gateway-slot-badge" class="text-[10px] font-bold text-cyan-300">Active Gateway #1</p>
+          </div>
+          <button onclick="closeModal('modal-recharge')" class="w-8 h-8 rounded-full bg-purple-950 text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="bg-[#0F0221] border border-amber-400/40 rounded-2xl p-3 space-y-2">
+          <label class="text-[10px] font-extrabold text-amber-300 uppercase">Select / Enter Chip Amount (₹)</label>
+          <input id="rech-amount" type="number" min="50" value="500" oninput="refreshDepositQrDisplay()" class="w-full bg-purple-950/70 border border-purple-400/40 rounded-xl px-3 py-2 text-base font-black text-white outline-none" />
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" onclick="document.getElementById('rech-amount').value=100;refreshDepositQrDisplay()" class="py-1 rounded-lg bg-purple-900 text-[10px] font-black">₹100</button>
+            <button type="button" onclick="document.getElementById('rech-amount').value=500;refreshDepositQrDisplay()" class="py-1 rounded-lg bg-purple-900 text-[10px] font-black">₹500</button>
+            <button type="button" onclick="document.getElementById('rech-amount').value=1000;refreshDepositQrDisplay()" class="py-1 rounded-lg bg-purple-900 text-[10px] font-black">₹1,000</button>
+            <button type="button" onclick="document.getElementById('rech-amount').value=5000;refreshDepositQrDisplay()" class="py-1 rounded-lg bg-purple-900 text-[10px] font-black">₹5,000</button>
+          </div>
+        </div>
+
+        <div class="bg-[#0F0221] border border-cyan-400/40 rounded-2xl p-3 text-center space-y-2">
+          <img id="live-qr-img" src="" alt="Payment QR" class="w-44 h-44 mx-auto rounded-2xl border-2 border-amber-400 bg-white p-2 object-contain" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="downloadLiveQr()" class="py-1.5 rounded-xl bg-purple-900 border border-amber-400/50 text-[10px] font-black text-amber-200"><i class="fa-solid fa-download mr-1"></i>Save QR</button>
+            <button type="button" onclick="payViaUpiApp()" class="py-1.5 rounded-xl bg-emerald-600 text-[10px] font-black text-white"><i class="fa-solid fa-mobile-screen mr-1"></i>Pay UPI App</button>
+          </div>
+          <div class="flex items-center justify-between bg-purple-950 border border-purple-400/30 rounded-xl px-3 py-2">
+            <span class="text-[10px] font-bold text-purple-300">UPI:</span>
+            <span id="live-upi-text" class="text-xs font-black text-amber-300 truncate flex-1 text-right mr-2">shivsena.vidisha@ybl</span>
+            <button type="button" onclick="copyCurrentUpi()" class="px-2.5 py-1 rounded-lg gold-rim-btn text-[10px] font-black">Copy</button>
+          </div>
+        </div>
+
+        <form onsubmit="submitDepositUtr(event)" class="space-y-2">
+          <input id="rech-utr" type="text" maxlength="16" required placeholder="Enter 12-Digit Payment UTR Number" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-3.5 py-2.5 text-sm font-black text-white outline-none" />
+          <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 border border-emerald-300 text-white font-black text-xs shadow-lg">SUBMIT UTR FOR APPROVAL</button>
+        </form>
+
+        <!-- Player's Recent Deposit Status History -->
+        <div class="pt-2 border-t border-purple-500/30">
+          <p class="text-[10px] font-black text-amber-300 uppercase mb-1.5">My Deposit & UTR Status</p>
+          <div id="user-deposit-history-list" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refer & Earn Modal -->
+    <div id="modal-refer" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#1C0638] border-2 border-amber-400 rounded-3xl w-full max-w-sm p-5 space-y-3 text-center">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-black text-amber-300">🎁 Refer & Earn 10%</h3>
+          <button onclick="closeModal('modal-refer')" class="text-purple-200"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="text-xs text-purple-200">Invite friends to 24/7 Club and earn 10% instant commission!</p>
+        <div class="bg-[#0F0221] border border-amber-400/40 rounded-2xl p-3 flex items-center justify-between">
+          <span id="team-ref-code" class="font-tech text-base font-black text-amber-300">CLB0000</span>
+          <button onclick="copyRefCode()" class="px-4 py-1.5 rounded-xl gold-rim-btn text-xs font-black">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safe / Bank Modal -->
+    <div id="modal-bank" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#1C0638] border-2 border-amber-400 rounded-3xl w-full max-w-sm p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-amber-300">🔐 Safe & Withdrawal Bank</h3>
+          <button onclick="closeModal('modal-bank')" class="text-purple-200"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form onsubmit="saveBankAccount(event)" class="space-y-2.5">
+          <input id="bank-holder" type="text" required placeholder="Account Holder Name" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white" />
+          <input id="bank-acc" type="text" required placeholder="Account Number" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white" />
+          <input id="bank-ifsc" type="text" required placeholder="IFSC Code" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-3.5 py-2.5 text-sm font-bold uppercase text-white" />
+          <button type="submit" class="w-full py-3 rounded-2xl gold-rim-btn font-black text-xs">SAVE BANK DETAILS</button>
+        </form>
+        <button onclick="logoutUser()" class="w-full py-2 rounded-xl bg-rose-600/30 border border-rose-400 text-rose-200 text-xs font-black">Logout Player ID</button>
+      </div>
+    </div>
+
+    <!-- निकासी / Withdraw Modal -->
+    <div id="modal-withdraw" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#1C0638] border-2 border-amber-400 rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-emerald-300">💰 निकासी / Instant Withdraw</h3>
+          <button onclick="closeModal('modal-withdraw')" class="text-purple-200"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="bg-[#0F0221] border border-emerald-400/40 rounded-2xl p-3">
+          <p class="text-xs font-bold text-white">Withdrawable Coins: <strong class="text-amber-300 font-tech">₹<span id="wd-avail-bal">0</span></strong></p>
+          <p id="wd-bank-info" class="text-[10px] text-purple-200 mt-1">Bank: Linked</p>
+        </div>
+        <form onsubmit="submitWithdrawRequest(event)" class="space-y-3">
+          <input id="wd-amount" type="number" min="200" required placeholder="Enter Amount (Min ₹200)" class="w-full bg-[#0F0221] border border-purple-400/40 rounded-xl px-3.5 py-2.5 text-sm font-black text-white" />
+          <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 border border-emerald-300 text-white font-black text-xs">WITHDRAW TO BANK</button>
+        </form>
+
+        <!-- Player's Recent Withdrawal Status History -->
+        <div class="pt-2 border-t border-purple-500/30">
+          <p class="text-[10px] font-black text-emerald-300 uppercase mb-1.5">My निकासी (Withdrawal) Status</p>
+          <div id="user-withdraw-history-list" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mail / Support Modal -->
+    <div id="modal-chat" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#1C0638] border-2 border-amber-400 rounded-3xl w-full max-w-sm p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-amber-300">✉️ 24/7 VIP Mail & Support</h3>
+          <button onclick="closeModal('modal-chat')" class="text-purple-200"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="chat-messages-box" class="h-48 overflow-y-auto space-y-2 bg-[#0F0221] p-3 rounded-2xl text-xs"></div>
+        <form onsubmit="sendSupportMsg(event)" class="flex gap-2">
+          <input id="chat-input" type="text" required placeholder="Message Owner Support..." class="flex-1 bg-[#0F0221] border border-purple-400/40 rounded-xl px-3 py-2 text-xs font-bold text-white" />
+          <button type="submit" class="px-4 py-2 rounded-xl gold-rim-btn text-xs font-black">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin PIN Gate -->
+    <div id="modal-admin-gate" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#1C0638] border-2 border-amber-400 rounded-3xl w-full max-w-xs p-5 space-y-3 text-center">
+        <div class="flex justify-end"><button onclick="closeModal('modal-admin-gate')" class="text-purple-200"><i class="fa-solid fa-xmark"></i></button></div>
+        <h3 class="text-sm font-black text-amber-300">Owner Admin Control</h3>
+        <input id="admin-pin-input" type="password" placeholder="Enter Owner PIN" class="w-full bg-[#0F0221] border border-amber-400/50 rounded-xl px-3 py-2.5 text-center text-sm font-black text-white" />
+        <button onclick="verifyAdminPin()" class="w-full py-3 rounded-2xl gold-rim-btn text-xs font-black">UNLOCK PANEL</button>
+      </div>
+    </div>
+
+    <!-- Owner Admin Panel Modal -->
+    <div id="modal-admin-panel" class="fixed inset-0 bg-black/95 z-50 hidden flex items-center justify-center p-3">
+      <div class="bg-[#1C0638] border-2 border-amber-400 rounded-3xl w-full max-w-md p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-purple-500/30 pb-2">
+          <h3 class="font-tech text-xs font-black text-amber-300">24/7 CLUB OWNER PANEL</h3>
+          <button onclick="closeModal('modal-admin-panel')" class="w-8 h-8 rounded-full bg-purple-950 text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="grid grid-cols-5 gap-1 bg-[#0F0221] p-1 rounded-xl text-[9px] font-black">
+          <button onclick="switchAdminTab('upi')" id="adm-btn-upi" class="py-1.5 rounded-lg gold-rim-btn">QR / UPI</button>
+          <button onclick="switchAdminTab('utr')" id="adm-btn-utr" class="py-1.5 rounded-lg text-purple-200">UTR (<span id="adm-cnt-utr">0</span>)</button>
+          <button onclick="switchAdminTab('wd')" id="adm-btn-wd" class="py-1.5 rounded-lg text-purple-200">Payout (<span id="adm-cnt-wd">0</span>)</button>
+          <button onclick="switchAdminTab('inbox')" id="adm-btn-inbox" class="py-1.5 rounded-lg text-purple-200">Inbox (<span id="adm-cnt-msg">0</span>)</button>
+          <button onclick="switchAdminTab('users')" id="adm-btn-users" class="py-1.5 rounded-lg text-purple-200">Users/PIN</button>
+        </div>
+
+        <div id="adm-sec-upi" class="space-y-3">
+          <div class="bg-[#0F0221] border border-amber-400/35 rounded-2xl p-3 space-y-2">
+            <p class="text-[10px] font-black text-amber-300 uppercase">Add UPI ID & Optional QR Photo to Rotation Pool</p>
+            <input id="adm-new-upi" type="text" placeholder="e.g. merchant@ybl" class="w-full bg-purple-950 border border-purple-400/40 rounded-xl px-3 py-2 text-xs font-bold text-white" />
+            <input type="file" accept="image/*" onchange="handleAdminQrFile(event)" class="w-full text-[11px] text-purple-200 file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-purple-950 file:font-black" />
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="addGatewayToPool(false)" class="py-2 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-black">+ Add to Pool</button>
+              <button onclick="addGatewayToPool(true)" class="py-2 rounded-xl gold-rim-btn text-[11px] font-black">Set Only Live QR</button>
+            </div>
+          </div>
+          <div id="adm-gateway-pool-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+
+        <div id="adm-sec-utr" class="hidden space-y-2 max-h-80 overflow-y-auto"></div>
+        <div id="adm-sec-wd" class="hidden space-y-2 max-h-80 overflow-y-auto"></div>
+        <div id="adm-sec-inbox" class="hidden space-y-2 max-h-80 overflow-y-auto"></div>
+
+        <div id="adm-sec-users" class="hidden space-y-3">
+          <div class="bg-[#0F0221] border border-cyan-400/35 rounded-2xl p-3 space-y-2">
+            <label class="text-[10px] font-black text-cyan-300 uppercase">Change Owner Admin PIN</label>
+            <div class="flex gap-2">
+              <input id="adm-change-pin-input" type="text" placeholder="New Admin PIN" class="flex-1 bg-purple-950 border border-purple-400/40 rounded-xl px-3 py-2 text-xs font-bold text-white" />
+              <button onclick="updateAdminPassword()" class="px-4 py-2 rounded-xl gold-rim-btn text-xs font-black">Save PIN</button>
+            </div>
+          </div>
+          <div id="adm-users-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =====================================
+    // 1. STATE, CLOUD SYNC & SECURITY
+    // =====================================
+    const STORAGE_KEY = 'CLUB_247_ROYAL_CASINO_V2';
+    const SESSION_KEY = 'CLUB_247_ACTIVE_PHONE';
+    const CLOUD_TOPIC = 'club_247_international_arena_sync_v1';
+    const NTFY_URL = 'https://ntfy.sh/' + CLOUD_TOPIC;
+
+    let state = {
+      currentUserPhone: null,
+      adminPin: 'MAYUR@786',
+      upiGateways: [{ id: 'gw-default', upiId: 'shivsena.vidisha@ybl', qrDataUrl: '' }],
+      gatewayRotationIndex: 0,
+      pendingAdminQr: '',
+      users: {},
+      recharges: [],
+      withdrawals: [],
+      messages: [],
+      selectedChip: 10,
+      activeCat: 'all',
+      activeEngine: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('CLUB_247_OFFICIAL_ARENA_V1');
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+        const savedPhone = localStorage.getItem(SESSION_KEY);
+        if (savedPhone && state.users[savedPhone]) state.currentUserPhone = savedPhone;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (state.currentUserPhone) localStorage.setItem(SESSION_KEY, state.currentUserPhone);
+        else localStorage.removeItem(SESSION_KEY);
+      } catch (e) {}
+    }
+
+    async function broadcastEvent(type, data) {
+      try {
+        await fetch(NTFY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ type, data, ts: Date.now() })
+        });
+      } catch (e) {}
+    }
+
+    async function syncFromCloud() {
+      try {
+        const res = await fetch(`${NTFY_URL}/json?poll=1&since=48h&_=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const lines = (await res.text()).trim().split('\n');
+        let changed = false;
+        for (const line of lines) {
+          if (!line) continue;
+          try {
+            const pkt = JSON.parse(line);
+            if (pkt.event === 'message' && pkt.message) {
+              const env = JSON.parse(pkt.message);
+              if (env.type === 'GATEWAYS_SYNC' && Array.isArray(env.data.upiGateways)) {
+                state.upiGateways = env.data.upiGateways;
+                if (env.data.adminPin) state.adminPin = env.data.adminPin;
+                changed = true;
+              } else if (env.type === 'NEW_DEPOSIT' && !state.recharges.some(r => r.id === env.data.id)) {
+                state.recharges.unshift(env.data);
+                changed = true;
+              } else if (env.type === 'DEPOSIT_STATUS') {
+                const item = state.recharges.find(r => r.id === env.data.id);
+                if (item && item.status !== env.data.status) {
+                  item.status = env.data.status;
+                  if (env.data.status === 'Approved' && state.users[item.userPhone]) {
+                    state.users[item.userPhone].balance = (state.users[item.userPhone].balance || 0) + item.amount;
+                    state.users[item.userPhone].approvedDeposit = (state.users[item.userPhone].approvedDeposit || 0) + item.amount;
+                  }
+                  changed = true;
+                }
+              } else if (env.type === 'NEW_WITHDRAW' && !state.withdrawals.some(w => w.id === env.data.id)) {
+                state.withdrawals.unshift(env.data);
+                changed = true;
+              } else if (env.type === 'WITHDRAW_STATUS') {
+                const item = state.withdrawals.find(w => w.id === env.data.id);
+                if (item && item.status !== env.data.status) {
+                  item.status = env.data.status;
+                  if (env.data.status === 'Rejected' && state.users[item.userPhone]) {
+                    state.users[item.userPhone].balance = (state.users[item.userPhone].balance || 0) + item.amount;
+                  }
+                  changed = true;
+                }
+              } else if (env.type === 'NEW_MESSAGE' && !state.messages.some(m => m.id === env.data.id)) {
+                state.messages.push(env.data);
+                changed = true;
+              } else if (env.type === 'MESSAGE_REPLY') {
+                const msg = state.messages.find(m => m.id === env.data.id);
+                if (msg && msg.reply !== env.data.reply) {
+                  msg.reply = env.data.reply;
+                  changed = true;
+                }
+              }
+            }
+          } catch (err) {}
+        }
+        if (changed) {
+          saveState();
+          refreshAllUI();
+        }
+      } catch (e) {}
+    }
+
+    function setSafeText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-msg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function triggerJackpotCoinShower() {
+      const icons = ['🪙', '💰', '💎', '👑', '✨'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'coin-particle text-2xl';
+        el.textContent = icons[i % icons.length];
+        el.style.left = (8 + (i * 5) % 84) + 'vw';
+        el.style.animationDelay = (i * 0.04) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+    function cryptoRandomInt(min, max) {
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return min + (arr[0] % (max - min + 1));
+    }
+
+    function playChipSound(freq = 680) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.07);
+      } catch (e) {}
+    }
+
+    function getCurrentUser() {
+      return state.currentUserPhone ? (state.users[state.currentUserPhone] || null) : null;
+    }
+
+    function canPlayWithVerifiedFunds(user, betAmount) {
+      if (!user) return false;
+      if ((user.approvedDeposit || 0) <= 0) {
+        showToast('Deposit Required! Tap SHOP to add coins & wait for Owner approval.');
+        openRechargeModal();
+        return false;
+      }
+      if (betAmount < 10 || betAmount > (user.balance || 0)) {
+        showToast('Insufficient Coins! Tap SHOP (+) to recharge.');
+        return false;
+      }
+      return true;
+    }
+
+    // =====================================
+    // 2. AUTHENTICATION
+    // =====================================
+    function switchAuthTab(tab) {
+      document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('form-reg').classList.toggle('hidden', tab !== 'reg');
+      document.getElementById('auth-tab-login').className = tab === 'login' ? 'py-2 rounded-xl text-xs font-black gold-rim-btn' : 'py-2 rounded-xl text-xs font-extrabold text-purple-200';
+      document.getElementById('auth-tab-reg').className = tab === 'reg' ? 'py-2 rounded-xl text-xs font-black gold-rim-btn' : 'py-2 rounded-xl text-xs font-extrabold text-purple-200';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('login-phone').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      const user = state.users[phone];
+      if (!user) { showToast('Account not found. Create New Player ID.'); switchAuthTab('reg'); return; }
+      if (user.pass !== pass) { showToast('Incorrect password.'); return; }
+      state.currentUserPhone = phone;
+      saveState();
+      enterClubShell();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const pass = document.getElementById('reg-pass').value.trim();
+      const ref = document.getElementById('reg-ref').value.trim().toUpperCase();
+      if (!/^\d{10}$/.test(phone)) { showToast('Enter valid 10-digit mobile number.'); return; }
+      if (state.users[phone]) { showToast('Already registered. Login.'); switchAuthTab('login'); return; }
+      state.users[phone] = {
+        uid: String(cryptoRandomInt(5000000, 9999999)),
+        name,
+        phone,
+        pass,
+        refCode: 'CLB' + phone.slice(-4) + cryptoRandomInt(10, 99),
+        referredBy: ref,
+        balance: 0,
+        approvedDeposit: 0,
+        bank: null
+      };
+      state.currentUserPhone = phone;
+      saveState();
+      enterClubShell();
+      showToast('VIP8 Account Ready! Tap SHOP to add coins.');
+    }
+
+    function logoutUser() {
+      state.currentUserPhone = null;
+      localStorage.removeItem(SESSION_KEY);
+      saveState();
+      closeModal('modal-bank');
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    function enterClubShell() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      filterGameLobby('all');
+      refreshAllUI();
+    }
+
+    // =====================================
+    // 3. MEDALLION CASINO LOBBY
+    // =====================================
+    const CASINO_MEDALLION_GAMES = [
+      { id: 'car-roulette', name: 'Car Roulette', cat: 'multiplayer', badge: 'HOT', engine: 'carroulette', emoji: '🏎️', sub: 'Ferrari • Lambo X20' },
+      { id: 'dragon-tiger', name: 'Tiger Dragon', cat: 'multiplayer', badge: 'HOT', engine: 'cards', emoji: '🐉', sub: 'Live Chip Piles' },
+      { id: 'crash-rocket', name: 'CRASH', cat: 'slots', badge: 'HIGH RTP', engine: 'crash', emoji: '🚀', sub: '100x Rocket Graph' },
+      { id: 'mines-treasure', name: 'Mines', cat: 'slots', badge: 'HIGH RTP', engine: 'mines', emoji: '💣', sub: '5x5 Gold Blocks' },
+      { id: 'teen-patti', name: 'Teen Patti', cat: 'skill', badge: 'HIGH RTP', engine: 'teenpatti', emoji: '🃏', sub: '3 Card Royal Table' },
+      { id: 'andar-bahar', name: 'Andar Bahar', cat: 'multiplayer', badge: 'HOT', engine: 'teenpatti', emoji: '🎴', sub: 'Instant Card Match' },
+      { id: 'wingo-30', name: 'Win Go 30s', cat: 'multiplayer', badge: 'HOT', engine: 'wingo', emoji: '🔮', sub: 'Green • Violet • Red' },
+      { id: 'seven-updown', name: '7 Up Down', cat: 'multiplayer', badge: 'HOT', engine: 'dice777', emoji: '🎲', sub: 'Golden Twin Dice' },
+      { id: 'zoo-roulette', name: 'Zoo Roulette', cat: 'multiplayer', badge: 'LUCKY', engine: 'carroulette', emoji: '🦁', sub: 'Lion • Eagle X20' },
+      { id: 'rummy-vip', name: 'Rummy VIP', cat: 'skill', badge: 'HIGH RTP', engine: 'teenpatti', emoji: '♠️', sub: 'Royal Point Duel' },
+      { id: 'blackjack-21', name: 'Black Jack', cat: 'skill', badge: 'HIGH RTP', engine: 'teenpatti', emoji: '🎩', sub: '21 Dealer Table' },
+      { id: 'baccarat-vip', name: 'Baccarat', cat: 'skill', badge: 'HIGH RTP', engine: 'cards', emoji: '💃', sub: 'Player vs Banker' },
+      { id: '777-bingo', name: '777 BINGO', cat: 'slots', badge: 'HIGH RTP', engine: 'dice777', emoji: '🎰', sub: '777 Jackpot Reels' },
+      { id: 'spin-fortune', name: 'Spin Of Fortune', cat: 'slots', badge: 'HIGH RTP', engine: 'carroulette', emoji: '🎡', sub: 'Royal Wheel X20' },
+      { id: 'god-fortune', name: 'God of Fortune', cat: 'slots', badge: 'HIGH RTP', engine: 'wingo', emoji: '🧧', sub: 'Golden Ingot Drop' }
+    ];
+
+    function filterGameLobby(cat) {
+      state.activeCat = cat;
+      ['all', 'multiplayer', 'skill', 'slots'].forEach(c => {
+        const b = document.getElementById('cat-btn-' + c);
+        if (b) {
+          b.className = c === cat
+            ? 'px-3.5 py-1.5 rounded-full text-[11px] font-black gold-rim-btn shrink-0'
+            : 'px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#1E053B] border border-purple-400/35 text-purple-200 shrink-0';
+        }
+      });
+      const grid = document.getElementById('lobby-games-grid');
+      if (!grid) return;
+      const list = cat === 'all' ? CASINO_MEDALLION_GAMES : CASINO_MEDALLION_GAMES.filter(g => g.cat === cat);
+      grid.innerHTML = list.map((g, i) => `
+        <button onclick="launchFullScreenGame('${g.id}')" style="animation-delay:${(i % 4) * 0.25}s" class="medallion-card medallion-float rounded-3xl p-3 flex flex-col items-center justify-between relative text-center overflow-hidden">
+          <span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full text-[8px] font-black uppercase ${g.badge === 'HOT' ? 'bg-gradient-to-r from-pink-500 to-amber-500 text-white' : 'bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950'} shadow z-10">${g.badge}</span>
+          <div class="relative w-16 h-16 my-1 flex items-center justify-center">
+            <span class="halo-spin absolute inset-0 rounded-full border-2 border-dashed border-amber-300/75"></span>
+            <div class="w-14 h-14 rounded-full bg-gradient-to-b from-amber-300/35 to-purple-950 border-2 border-amber-400 flex items-center justify-center text-3xl shadow-inner">
+              ${g.emoji}
+            </div>
+          </div>
+          <div class="w-full bg-gradient-to-r from-purple-900 via-fuchsia-800 to-purple-900 border border-amber-300/60 rounded-xl py-1 px-2 mt-1">
+            <p class="font-royal text-xs font-black text-white truncate">${g.name}</p>
+            <p class="text-[8px] font-bold text-amber-200 truncate">${g.sub}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function launchFullScreenGame(id) {
+      const g = CASINO_MEDALLION_GAMES.find(x => x.id === id);
+      if (!g) return;
+      state.activeEngine = g.engine;
+      playChipSound(750);
+      document.getElementById('lobby-home-view').classList.add('hidden');
+      document.getElementById('fullscreen-game-view').classList.remove('hidden');
+      setSafeText('fs-game-title', g.name);
+
+      ['carroulette', 'cards', 'crash', 'mines', 'wingo', 'teenpatti', 'dice777'].forEach(eng => {
+        document.getElementById('engine-' + eng)?.classList.toggle('hidden', eng !== g.engine);
+      });
+
+      if (g.engine === 'carroulette') initCarRouletteStage();
+      if (g.engine === 'cards') initDragonTigerStage();
+      if (g.engine === 'crash') drawCrashRocketGraph(1.0);
+      if (g.engine === 'mines') renderMinesGrid();
+      if (g.engine === 'wingo') renderWingoHistoryOrbs();
+    }
+
+    function backToGameLobby() {
+      document.getElementById('fullscreen-game-view').classList.add('hidden');
+      document.getElementById('lobby-home-view').classList.remove('hidden');
+      state.activeEngine = null;
+    }
+
+    function selectCasinoChip(val) {
+      state.selectedChip = val;
+      playChipSound(820);
+      [10, 50, 100, 500, 1000, 5000].forEach(c => {
+        document.getElementById('chip-' + c)?.classList.toggle('chip-selected', c === val);
+      });
+      setSafeText('crash-chip-label', val);
+    }
+
+    function triggerPrimaryGameAction() {
+      if (state.activeEngine === 'carroulette') spinCarRouletteOval();
+      else if (state.activeEngine === 'cards') resolveDragonTigerRound();
+      else if (state.activeEngine === 'crash') handleAviatorButton();
+      else if (state.activeEngine === 'mines') handleMinesMainButton();
+      else if (state.activeEngine === 'teenpatti') playTeenPattiRound('Player');
+      else if (state.activeEngine === 'dice777') playSevenUpDown('UP');
+      else playQuickChipWingo('Green', 2);
+    }
+
+    // =====================================
+    // 4. CAR ROULETTE
+    // =====================================
+    const CAR_BRANDS = [
+      { name: 'Maserati', mult: 20, icon: '🔱' },
+      { name: 'Ferrari', mult: 20, icon: '🐎' },
+      { name: 'Lambo', mult: 20, icon: '🐂' },
+      { name: 'Porsche', mult: 20, icon: '🛡️' },
+      { name: 'BMW', mult: 5, icon: '🔵' },
+      { name: 'Benz', mult: 5, icon: '⭐' },
+      { name: 'Jaguar', mult: 5, icon: '🐆' },
+      { name: 'Rover', mult: 5, icon: '🟢' }
+    ];
+    let carBets = [0, 0, 0, 0, 0, 0, 0, 0];
+    let carRecords = [7, 5, 5, 6, 6, 4, 0];
+
+    function initCarRouletteStage() {
+      const ring = document.getElementById('car-oval-ring');
+      if (ring) {
+        ring.innerHTML = Array.from({ length: 16 }, (_, i) => {
+          const b = CAR_BRANDS[i % 8];
+          return `<div id="track-slot-${i}" class="h-9 rounded-full bg-[#240742] border border-amber-400/50 flex items-center justify-center text-sm transition-all">${b.icon}</div>`;
+        }).join('');
+      }
+      renderCarBetBoxes();
+      renderCarRecordStrip();
+    }
+
+    function renderCarBetBoxes() {
+      const box = document.getElementById('car-bet-boxes');
+      if (!box) return;
+      box.innerHTML = CAR_BRANDS.map((b, idx) => `
+        <button onclick="placeCarBoxBet(${idx})" class="rounded-2xl p-2 border ${idx < 4 ? 'bg-rose-900/55 border-amber-400/60' : 'bg-purple-900/55 border-purple-400/50'} flex flex-col items-center active:scale-95 transition">
+          <span class="font-tech text-[10px] font-black text-amber-300">₹${carBets[idx]}</span>
+          <span class="text-xl my-0.5">${b.icon}</span>
+          <span class="text-[9px] font-black text-white">${b.name} X${b.mult}</span>
+        </button>
+      `).join('');
+      const total = carBets.reduce((a, b) => a + b, 0);
+      setSafeText('car-total-bet', total);
+    }
+
+    function renderCarRecordStrip() {
+      const strip = document.getElementById('car-record-strip');
+      if (!strip) return;
+      strip.innerHTML = carRecords.slice(0, 10).map(idx => `
+        <span class="w-6 h-6 rounded-full bg-purple-950 border border-amber-400/60 flex items-center justify-center text-xs shrink-0">${CAR_BRANDS[idx].icon}</span>
+      `).join('');
+    }
+
+    function placeCarBoxBet(idx) {
+      const user = getCurrentUser();
+      const chip = state.selectedChip;
+      if (!canPlayWithVerifiedFunds(user, chip)) return;
+      user.balance -= chip;
+      carBets[idx] += chip;
+      playChipSound(720);
+      saveState();
+      refreshAllUI();
+      renderCarBetBoxes();
+    }
+
+    function spinCarRouletteOval() {
+      const total = carBets.reduce((a, b) => a + b, 0);
+      if (total <= 0) {
+        showToast('Tap any Car Box (Ferrari, Lambo, BMW...) to place chips first!');
+        return;
+      }
+      const winSlot = cryptoRandomInt(0, 15);
+      const winBrandIdx = winSlot % 8;
+      let step = 0;
+      const totalSteps = 24 + winSlot;
+      setSafeText('car-round-status', 'Drawing...');
+
+      const timer = setInterval(() => {
+        document.querySelectorAll('[id^="track-slot-"]').forEach(el => el.classList.remove('track-cell-active'));
+        document.getElementById('track-slot-' + (step % 16))?.classList.add('track-cell-active');
+        playChipSound(480 + (step % 8) * 40);
+        step++;
+        if (step > totalSteps) {
+          clearInterval(timer);
+          const brand = CAR_BRANDS[winBrandIdx];
+          const winAmt = carBets[winBrandIdx] * brand.mult;
+          const user = getCurrentUser();
+          if (user && winAmt > 0) user.balance += winAmt;
+          carRecords.unshift(winBrandIdx);
+          setSafeText('car-last-win', winAmt);
+          setSafeText('car-round-status', `${brand.icon} ${brand.name} X${brand.mult}!`);
+          carBets = [0, 0, 0, 0, 0, 0, 0, 0];
+          saveState();
+          refreshAllUI();
+          renderCarBetBoxes();
+          renderCarRecordStrip();
+          if (winAmt > 0) triggerJackpotCoinShower();
+          showToast(winAmt > 0 ? `${brand.name} Won! +₹${winAmt}!` : `Result: ${brand.name} (X${brand.mult})`);
+        }
+      }, 75);
+    }
+
+    // =====================================
+    // 5. DRAGON VS TIGER
+    // =====================================
+    let dvtBets = { Dragon: 0, Tie: 0, Tiger: 0 };
+    let dvtHistory = ['D', 'T', 'Tie', 'T', 'D', 'D', 'T'];
+
+    function initDragonTigerStage() {
+      renderDvtRoad();
+      renderDvtChips();
+    }
+
+    function renderDvtRoad() {
+      const road = document.getElementById('dvt-road-strip');
+      if (!road) return;
+      road.innerHTML = dvtHistory.slice(0, 16).map(r => `
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black shrink-0 ${r === 'D' ? 'bg-blue-600 text-white' : r === 'T' ? 'bg-amber-500 text-slate-950' : 'bg-emerald-600 text-white'}">${r}</span>
+      `).join('');
+    }
+
+    function renderDvtChips() {
+      ['Dragon', 'Tie', 'Tiger'].forEach(side => {
+        setSafeText('dvt-bet-' + side.toLowerCase(), dvtBets[side]);
+        const box = document.getElementById('dvt-chips-' + side.toLowerCase());
+        if (box) {
+          const count = Math.min(12, Math.ceil(dvtBets[side] / 10));
+          box.innerHTML = Array.from({ length: count }, () => `<span class="chip-drop-anim w-4 h-4 rounded-full bg-amber-400 border border-white text-[7px] text-slate-950 font-black flex items-center justify-center shadow">₹</span>`).join('');
+        }
+      });
+    }
+
+    function placeDvtChipBet(side) {
+      const user = getCurrentUser();
+      const chip = state.selectedChip;
+      if (!canPlayWithVerifiedFunds(user, chip)) return;
+      user.balance -= chip;
+      dvtBets[side] += chip;
+      playChipSound(780);
+      saveState();
+      refreshAllUI();
+      renderDvtChips();
+    }
+
+    function resolveDragonTigerRound() {
+      const total = dvtBets.Dragon + dvtBets.Tie + dvtBets.Tiger;
+      if (total <= 0) {
+        showToast('Tap Dragon, Tie, or Tiger box to drop chips first!');
+        return;
+      }
+      const d = cryptoRandomInt(1, 13);
+      const t = cryptoRandomInt(1, 13);
+      const dCard = document.getElementById('dvt-dragon-card');
+      const tCard = document.getElementById('dvt-tiger-card');
+      if (dCard) { dCard.classList.remove('card-flip-anim'); void dCard.offsetWidth; dCard.classList.add('card-flip-anim'); dCard.textContent = d; }
+      if (tCard) { tCard.classList.remove('card-flip-anim'); void tCard.offsetWidth; tCard.classList.add('card-flip-anim'); tCard.textContent = t; }
+      const outcome = d > t ? 'Dragon' : (t > d ? 'Tiger' : 'Tie');
+      dvtHistory.unshift(outcome === 'Dragon' ? 'D' : (outcome === 'Tiger' ? 'T' : 'Tie'));
+
+      let winAmt = 0;
+      if (outcome === 'Dragon') winAmt = dvtBets.Dragon * 2;
+      else if (outcome === 'Tiger') winAmt = dvtBets.Tiger * 2;
+      else winAmt = dvtBets.Tie * 8;
+
+      const user = getCurrentUser();
+      if (user && winAmt > 0) user.balance += winAmt;
+      dvtBets = { Dragon: 0, Tie: 0, Tiger: 0 };
+      saveState();
+      refreshAllUI();
+      renderDvtRoad();
+      renderDvtChips();
+      if (winAmt > 0) triggerJackpotCoinShower();
+      showToast(winAmt > 0 ? `${outcome} Wins! +₹${winAmt}` : `${outcome} Wins (${d} vs ${t})`);
+    }
+
+    // =====================================
+    // 6. CRASH ROCKET GRAPH ENGINE
+    // =====================================
+    let aviatorState = { running: false, mult: 1.0, crashAt: 2.0, bet: 0, timer: null };
+
+    function drawCrashRocketGraph(mult) {
+      const cvs = document.getElementById('crash-graph-canvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const w = cvs.width = cvs.clientWidth || 320;
+      const h = cvs.height = cvs.clientHeight || 200;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(28, 12);
+      ctx.lineTo(28, h - 22);
+      ctx.lineTo(w - 12, h - 22);
+      ctx.stroke();
+
+      const progress = Math.min(1, (mult - 1) / 3.5);
+      const endX = 28 + progress * (w - 50);
+      const endY = (h - 22) - progress * (h - 45);
+      const grad = ctx.createLinearGradient(28, h - 22, endX, endY);
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0.05)');
+      grad.addColorStop(1, 'rgba(250, 204, 21, 0.35)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(28, h - 22);
+      ctx.quadraticCurveTo(28 + progress * (w * 0.45), h - 22, endX, endY);
+      ctx.lineTo(endX, h - 22);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(28, h - 22);
+      ctx.quadraticCurveTo(28 + progress * (w * 0.45), h - 22, endX, endY);
+      ctx.stroke();
+
+      const rocketEl = document.getElementById('crash-rocket-icon');
+      if (rocketEl) {
+        rocketEl.style.transform = `translate(${Math.round(progress * 45)}px, ${-Math.round(progress * 28)}px) rotate(-18deg) scale(${1 + progress * 0.25})`;
+      }
+    }
+
+    function handleAviatorButton() {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (aviatorState.running) {
+        clearInterval(aviatorState.timer);
+        aviatorState.running = false;
+        const winAmt = Math.round(aviatorState.bet * aviatorState.mult);
+        user.balance += winAmt;
+        playChipSound(980);
+        triggerJackpotCoinShower();
+        saveState();
+        refreshAllUI();
+        setSafeText('aviator-status-text', `Cashed Out at ${aviatorState.mult.toFixed(2)}x (+₹${winAmt})!`);
+        setSafeText('aviator-action-btn', `GUESS (₹${state.selectedChip})`);
+        showToast(`Crash Rocket Won! +₹${winAmt}`);
+        return;
+      }
+
+      const bet = state.selectedChip;
+      if (!canPlayWithVerifiedFunds(user, bet)) return;
+      user.balance -= bet;
+      saveState();
+      refreshAllUI();
+
+      aviatorState.running = true;
+      aviatorState.bet = bet;
+      aviatorState.mult = 1.0;
+      aviatorState.crashAt = Number((1.15 + (cryptoRandomInt(0, 320) / 100)).toFixed(2));
+      setSafeText('aviator-status-text', 'Rocket Flying! Tap Cash Out anytime!');
+      setSafeText('aviator-action-btn', 'CASH OUT NOW');
+
+      const autoTarget = Number(document.getElementById('aviator-auto-cashout')?.value || 0);
+      aviatorState.timer = setInterval(() => {
+        aviatorState.mult = Number((aviatorState.mult + 0.04).toFixed(2));
+        setSafeText('aviator-multiplier', aviatorState.mult.toFixed(2) + 'x');
+        drawCrashRocketGraph(aviatorState.mult);
+
+        if (autoTarget >= 1.2 && aviatorState.mult >= autoTarget && aviatorState.mult < aviatorState.crashAt) {
+          handleAviatorButton();
+          return;
+        }
+        if (aviatorState.mult >= aviatorState.crashAt) {
+          clearInterval(aviatorState.timer);
+          aviatorState.running = false;
+          playChipSound(210);
+          setSafeText('aviator-status-text', `FLEW AWAY @ ${aviatorState.crashAt.toFixed(2)}x!`);
+          setSafeText('aviator-action-btn', `GUESS (₹${state.selectedChip})`);
+          showToast(`Crashed at ${aviatorState.crashAt.toFixed(2)}x!`);
+        }
+      }, 90);
+    }
+
+    // =====================================
+    // 7. TREASURE MINES, WIN GO, TEEN PATTI & DICE
+    // =====================================
+    let minesState = { active: false, bet: 0, mult: 1.0, bombs: new Set(), revealed: new Set() };
+
+    function renderMinesGrid() {
+      const grid = document.getElementById('mines-grid');
+      if (!grid) return;
+      grid.innerHTML = Array.from({ length: 25 }, (_, idx) => {
+        const isOpen = minesState.revealed.has(idx);
+        const isBomb = minesState.bombs.has(idx);
+        let content = '🪙';
+        let cls = 'bg-gradient-to-b from-amber-200 to-amber-500 text-purple-950 border-amber-100';
+        if (isOpen) {
+          content = isBomb ? '💣' : '💎';
+          cls = isBomb ? 'bg-rose-600 text-white border-rose-300' : 'bg-emerald-600 text-white border-emerald-300';
+        }
+        return `<button onclick="clickMineCell(${idx})" class="h-11 rounded-xl border-2 font-black text-lg flex items-center justify-center shadow ${cls} active:scale-90 transition">${content}</button>`;
+      }).join('');
+    }
+
+    function handleMinesMainButton() {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (minesState.active) {
+        const winAmt = Math.round(minesState.bet * minesState.mult);
+        if (winAmt > 0) { user.balance += winAmt; triggerJackpotCoinShower(); }
+        minesState.active = false;
+        saveState();
+        refreshAllUI();
+        setSafeText('mines-main-btn', 'BET & START');
+        setSafeText('mines-win-badge', '₹0');
+        showToast(`Claimed ₹${winAmt} from Treasure Mines!`);
+        return;
+      }
+
+      const bet = state.selectedChip;
+      if (!canPlayWithVerifiedFunds(user, bet)) return;
+      user.balance -= bet;
+      saveState();
+      refreshAllUI();
+
+      const bombs = new Set();
+      while (bombs.size < 5) bombs.add(cryptoRandomInt(0, 24));
+      minesState = { active: true, bet, mult: 1.0, bombs, revealed: new Set() };
+      setSafeText('mines-main-btn', 'CLAIM WIN');
+      setSafeText('mines-win-badge', '₹' + bet);
+      renderMinesGrid();
+    }
+
+    function clickMineCell(idx) {
+      if (!minesState.active || minesState.revealed.has(idx)) return;
+      minesState.revealed.add(idx);
+      if (minesState.bombs.has(idx)) {
+        minesState.active = false;
+        playChipSound(180);
+        setSafeText('mines-main-btn', 'BET & START');
+        setSafeText('mines-win-badge', '₹0');
+        renderMinesGrid();
+        showToast('Boom! You hit a hidden bomb!');
+        return;
+      }
+      minesState.mult = Number((minesState.mult * 1.12).toFixed(2));
+      playChipSound(880);
+      setSafeText('mines-win-badge', '₹' + Math.round(minesState.bet * minesState.mult));
+      renderMinesGrid();
+    }
+
+    let wingoRecentOrbs = [
+      { num: 7, color: 'Green' },
+      { num: 2, color: 'Red' },
+      { num: 5, color: 'Violet' },
+      { num: 9, color: 'Green' },
+      { num: 4, color: 'Red' }
+    ];
+
+    function renderWingoHistoryOrbs() {
+      const box = document.getElementById('wingo-history-orbs');
+      if (!box) return;
+      box.innerHTML = wingoRecentOrbs.slice(0, 12).map(o => `
+        <span class="w-7 h-7 rounded-full flex items-center justify-center font-tech text-xs font-black shrink-0 border border-white/60 ${o.color === 'Green' ? 'bg-emerald-600' : o.color === 'Red' ? 'bg-rose-600' : 'bg-purple-600'}">${o.num}</span>
+      `).join('');
+    }
+
+    function playQuickChipWingo(choice, mult) {
+      const user = getCurrentUser();
+      const bet = state.selectedChip;
+      if (!canPlayWithVerifiedFunds(user, bet)) return;
+      user.balance -= bet;
+      const num = cryptoRandomInt(0, 9);
+      const color = (num === 0 || num === 5) ? 'Violet' : ([1, 3, 7, 9].includes(num) ? 'Green' : 'Red');
+      const won = (choice === color) || (choice === String(num));
+      const winAmt = won ? Math.round(bet * mult) : 0;
+      if (winAmt > 0) { user.balance += winAmt; triggerJackpotCoinShower(); }
+      wingoRecentOrbs.unshift({ num, color });
+      renderWingoHistoryOrbs();
+      playChipSound(won ? 920 : 280);
+      saveState();
+      refreshAllUI();
+      showToast(won ? `Result ${num} (${color})! Won +₹${winAmt}!` : `Result ${num} (${color}). Try again!`);
+    }
+
+    function playTeenPattiRound(side) {
+      const user = getCurrentUser();
+      const bet = state.selectedChip;
+      if (!canPlayWithVerifiedFunds(user, bet)) return;
+      user.balance -= bet;
+
+      const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+      const suits = ['♠', '♥', '♦', '♣'];
+      const drawCards = () => Array.from({ length: 3 }, () => {
+        const rIdx = cryptoRandomInt(0, 12);
+        return { label: ranks[rIdx] + suits[cryptoRandomInt(0, 3)], val: rIdx + 2 };
+      });
+      const pCards = drawCards();
+      const dCards = drawCards();
+      const pScore = pCards.reduce((s, c) => s + c.val, 0);
+      const dScore = dCards.reduce((s, c) => s + c.val, 0);
+      const isPair = pCards[0].val === pCards[1].val || pCards[1].val === pCards[2].val || pCards[0].val === pCards[2].val;
+
+      const renderHand = (elId, cards) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = cards.map(c => `<div class="card-flip-anim w-10 h-14 rounded-lg bg-white ${c.label.includes('♥') || c.label.includes('♦') ? 'text-rose-600' : 'text-slate-900'} border-2 border-amber-400 font-tech text-xs font-black flex items-center justify-center shadow">${c.label}</div>`).join('');
+      };
+      renderHand('tp-player-cards', pCards);
+      renderHand('tp-dealer-cards', dCards);
+
+      let winAmt = 0;
+      if (side === 'Player' && pScore >= dScore) winAmt = bet * 2;
+      else if (side === 'Dealer' && dScore > pScore) winAmt = bet * 2;
+      else if (side === 'Trail' && isPair) winAmt = bet * 5;
+
+      if (winAmt > 0) {
+        user.balance += winAmt;
+        triggerJackpotCoinShower();
+        playChipSound(960);
+      } else {
+        playChipSound(240);
+      }
+      setSafeText('tp-status-badge', winAmt > 0 ? `WON +₹${winAmt}!` : `Dealer ${dScore} vs You ${pScore}`);
+      saveState();
+      refreshAllUI();
+      showToast(winAmt > 0 ? `Teen Patti Won! +₹${winAmt}` : `Hand Result: You ${pScore} vs Dealer ${dScore}`);
+    }
+
+    function playSevenUpDown(choice) {
+      const user = getCurrentUser();
+      const bet = state.selectedChip;
+      if (!canPlayWithVerifiedFunds(user, bet)) return;
+      user.balance -= bet;
+
+      const d1 = cryptoRandomInt(1, 6);
+      const d2 = cryptoRandomInt(1, 6);
+      const sum = d1 + d2;
+      const el1 = document.getElementById('dice-3d-1');
+      const el2 = document.getElementById('dice-3d-2');
+      if (el1) { el1.classList.remove('dice-tumble-anim'); void el1.offsetWidth; el1.classList.add('dice-tumble-anim'); el1.textContent = d1; }
+      if (el2) { el2.classList.remove('dice-tumble-anim'); void el2.offsetWidth; el2.classList.add('dice-tumble-anim'); el2.textContent = d2; }
+
+      let winAmt = 0;
+      if (choice === 'DOWN' && sum <= 6) winAmt = bet * 2;
+      else if (choice === 'UP' && sum >= 8) winAmt = bet * 2;
+      else if (choice === 'SEVEN' && sum === 7) winAmt = bet * 5;
+
+      if (winAmt > 0) {
+        user.balance += winAmt;
+        triggerJackpotCoinShower();
+        playChipSound(950);
+      } else {
+        playChipSound(260);
+      }
+      saveState();
+      refreshAllUI();
+      showToast(winAmt > 0 ? `Dice Total ${sum}! Won +₹${winAmt}!` : `Dice Total ${sum} (${d1}+${d2}). Try again!`);
+    }
+
+    // =====================================
+    // 8. MULTI-UPI / QR ROTATION, DEPOSITS & WITHDRAWALS
+    // =====================================
+    let activeGatewaySlot = { slot: 1, upiId: 'shivsena.vidisha@ybl', qrDataUrl: '' };
+
+    function getNextRotatingGateway() {
+      const list = Array.isArray(state.upiGateways) && state.upiGateways.length > 0
+        ? state.upiGateways
+        : [{ id: 'gw-default', upiId: 'shivsena.vidisha@ybl', qrDataUrl: '' }];
+      const idx = (state.gatewayRotationIndex || 0) % list.length;
+      state.gatewayRotationIndex = (idx + 1) % list.length;
+      saveState();
+      return {
+        slot: idx + 1,
+        upiId: list[idx].upiId || 'shivsena.vidisha@ybl',
+        qrDataUrl: list[idx].qrDataUrl || ''
+      };
+    }
+
+    function refreshDepositQrDisplay() {
+      const amt = Math.max(10, Number(document.getElementById('rech-amount')?.value || 500));
+      setSafeText('gateway-slot-badge', `Active Gateway #${activeGatewaySlot.slot} • ${activeGatewaySlot.upiId}`);
+      setSafeText('live-upi-text', activeGatewaySlot.upiId);
+      const img = document.getElementById('live-qr-img');
+      if (img) {
+        if (activeGatewaySlot.qrDataUrl) {
+          img.src = activeGatewaySlot.qrDataUrl;
+        } else {
+          const uri = `upi://pay?pa=${encodeURIComponent(activeGatewaySlot.upiId)}&pn=${encodeURIComponent('24/7 Club')}&am=${amt.toFixed(2)}&cu=INR`;
+          img.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=10&data=${encodeURIComponent(uri)}`;
+        }
+      }
+    }
+
+    function openRechargeModal() {
+      activeGatewaySlot = getNextRotatingGateway();
+      refreshDepositQrDisplay();
+      renderUserDepositHistory();
+      openModal('modal-recharge');
+      syncFromCloud();
+    }
+
+    function downloadLiveQr() {
+      const img = document.getElementById('live-qr-img');
+      if (!img || !img.src) return;
+      window.open(img.src, '_blank', 'noopener,noreferrer');
+      showToast('QR opened—long press image to save to gallery!');
+    }
+
+    function payViaUpiApp() {
+      const amt = Math.max(10, Number(document.getElementById('rech-amount')?.value || 500));
+      const uri = `upi://pay?pa=${encodeURIComponent(activeGatewaySlot.upiId)}&pn=${encodeURIComponent('24/7 Club')}&am=${amt.toFixed(2)}&cu=INR`;
+      window.location.href = uri;
+    }
+
+    function copyCurrentUpi() {
+      const ta = document.createElement('textarea');
+      ta.value = activeGatewaySlot.upiId;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied UPI: ' + activeGatewaySlot.upiId);
+    }
+
+    function renderUserDepositHistory() {
+      const user = getCurrentUser();
+      const box = document.getElementById('user-deposit-history-list');
+      if (!user || !box) return;
+      const mine = state.recharges.filter(r => r.userPhone === user.phone);
+      box.innerHTML = mine.map(r => `
+        <div class="flex items-center justify-between bg-[#0F0221] border border-purple-500/30 rounded-xl px-2.5 py-1.5 text-[10px]">
+          <div>
+            <p class="font-black text-white">₹${r.amount} • UTR: ${r.utr}</p>
+            <p class="text-[9px] text-purple-300">QR #${r.paidToSlot || 1}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full font-black ${r.status === 'Approved' ? 'bg-emerald-500/20 text-emerald-300' : r.status === 'Rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/20 text-amber-300'}">${r.status === 'Approved' ? 'Approved ✓' : r.status}</span>
+        </div>
+      `).join('') || '<p class="text-[10px] text-purple-300/60 text-center py-2">No UTR deposits yet.</p>';
+    }
+
+    function submitDepositUtr(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const amount = Number(document.getElementById('rech-amount').value || 0);
+      const utr = document.getElementById('rech-utr').value.trim();
+      if (!user || amount < 10 || utr.length < 6) { showToast('Enter valid amount & 12-digit UTR.'); return; }
+      const dep = {
+        id: 'DEP-' + Date.now() + '-' + cryptoRandomInt(100, 999),
+        userPhone: user.phone,
+        userName: user.name,
+        amount,
+        utr,
+        paidToSlot: activeGatewaySlot.slot,
+        paidToUpi: activeGatewaySlot.upiId,
+        status: 'Pending'
+      };
+      state.recharges.unshift(dep);
+      saveState();
+      broadcastEvent('NEW_DEPOSIT', dep);
+      document.getElementById('rech-utr').value = '';
+      renderUserDepositHistory();
+      showToast('UTR Submitted! Coins add immediately after Owner approval.');
+    }
+
+    function openBankModal() {
+      const user = getCurrentUser();
+      if (user && user.bank) {
+        document.getElementById('bank-holder').value = user.bank.holder || '';
+        document.getElementById('bank-acc').value = user.bank.acc || '';
+        document.getElementById('bank-ifsc').value = user.bank.ifsc || '';
+      }
+      openModal('modal-bank');
+    }
+
+    function saveBankAccount(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      user.bank = {
+        holder: document.getElementById('bank-holder').value.trim(),
+        acc: document.getElementById('bank-acc').value.trim(),
+        ifsc: document.getElementById('bank-ifsc').value.trim().toUpperCase()
+      };
+      saveState();
+      closeModal('modal-bank');
+      showToast('Safe Bank Saved!');
+    }
+
+    function renderUserWithdrawHistory() {
+      const user = getCurrentUser();
+      const box = document.getElementById('user-withdraw-history-list');
+      if (!user || !box) return;
+      const mine = state.withdrawals.filter(w => w.userPhone === user.phone);
+      box.innerHTML = mine.map(w => `
+        <div class="flex items-center justify-between bg-[#0F0221] border border-purple-500/30 rounded-xl px-2.5 py-1.5 text-[10px]">
+          <div>
+            <p class="font-black text-white">₹${w.amount} • A/C ${w.bankAcc}</p>
+            <p class="text-[9px] text-purple-300">${w.bankIfsc}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full font-black ${w.status === 'Paid' ? 'bg-emerald-500/20 text-emerald-300' : w.status === 'Rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/20 text-amber-300'}">${w.status === 'Paid' ? 'Paid ✓' : w.status}</span>
+        </div>
+      `).join('') || '<p class="text-[10px] text-purple-300/60 text-center py-2">No निकासी requests yet.</p>';
+    }
+
+    function openWithdrawModal() {
+      const user = getCurrentUser();
+      if (!user) return;
+      if ((user.approvedDeposit || 0) <= 0) { showToast('Tap SHOP to make your first deposit first.'); openRechargeModal(); return; }
+      if (!user.bank) { showToast('Link Bank in Safe first.'); openBankModal(); return; }
+      setSafeText('wd-avail-bal', (user.balance || 0).toFixed(2));
+      setSafeText('wd-bank-info', `${user.bank.holder} • A/C: ${user.bank.acc} (${user.bank.ifsc})`);
+      renderUserWithdrawHistory();
+      openModal('modal-withdraw');
+      syncFromCloud();
+    }
+
+    function submitWithdrawRequest(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const amount = Number(document.getElementById('wd-amount').value || 0);
+      if (!user || !user.bank || amount < 200 || amount > user.balance) { showToast('Min ₹200 up to balance.'); return; }
+      user.balance -= amount;
+      const wd = {
+        id: 'WD-' + Date.now() + '-' + cryptoRandomInt(100, 999),
+        userPhone: user.phone,
+        userName: user.name,
+        amount,
+        bankAcc: user.bank.acc,
+        bankIfsc: user.bank.ifsc,
+        status: 'Pending'
+      };
+      state.withdrawals.unshift(wd);
+      saveState();
+      broadcastEvent('NEW_WITHDRAW', wd);
+      document.getElementById('wd-amount').value = '';
+      setSafeText('wd-avail-bal', (user.balance || 0).toFixed(2));
+      renderUserWithdrawHistory();
+      refreshAllUI();
+      showToast('निकासी Request Submitted!');
+    }
+
+    function openChatModal() {
+      renderMemberChatBox();
+      openModal('modal-chat');
+      syncFromCloud();
+    }
+
+    function renderMemberChatBox() {
+      const user = getCurrentUser();
+      const box = document.getElementById('chat-messages-box');
+      if (!user || !box) return;
+      const mine = state.messages.filter(m => m.userPhone === user.phone);
+      box.innerHTML = mine.map(m => `
+        <div class="space-y-1">
+          <div class="bg-purple-900 rounded-xl p-2 ml-6 text-white">${m.text}</div>
+          ${m.reply ? `<div class="bg-amber-400/20 border border-amber-400 rounded-xl p-2 mr-6 text-amber-200"><strong>Admin:</strong> ${m.reply}</div>` : ''}
+        </div>
+      `).join('') || '<p class="text-purple-300/60 text-center py-6">Send a message to Owner Support.</p>';
+    }
+
+    function sendSupportMsg(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const inp = document.getElementById('chat-input');
+      if (!user || !inp || !inp.value.trim()) return;
+      const msgObj = {
+        id: 'MSG-' + Date.now() + '-' + cryptoRandomInt(100, 999),
+        userPhone: user.phone,
+        userName: user.name,
+        text: inp.value.trim(),
+        reply: '',
+        timeStr: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      };
+      state.messages.push(msgObj);
+      saveState();
+      broadcastEvent('NEW_MESSAGE', msgObj);
+      inp.value = '';
+      renderMemberChatBox();
+      showToast('Message Sent to Owner!');
+    }
+
+    function copyRefCode() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const ta = document.createElement('textarea');
+      ta.value = user.refCode;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied Referral Code: ' + user.refCode);
+    }
+
+    function openAdminGate() {
+      document.getElementById('admin-pin-input').value = '';
+      openModal('modal-admin-gate');
+    }
+
+    function verifyAdminPin() {
+      if (document.getElementById('admin-pin-input').value.trim() !== state.adminPin) {
+        showToast('Invalid Owner PIN!');
+        return;
+      }
+      closeModal('modal-admin-gate');
+      switchAdminTab('upi');
+      renderAdminPanelData();
+      openModal('modal-admin-panel');
+      syncFromCloud();
+    }
+
+    function switchAdminTab(tab) {
+      ['upi', 'utr', 'wd', 'inbox', 'users'].forEach(t => {
+        document.getElementById('adm-sec-' + t)?.classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('adm-btn-' + t);
+        if (btn) btn.className = t === tab ? 'py-1.5 rounded-lg gold-rim-btn' : 'py-1.5 rounded-lg text-purple-200';
+      });
+      renderAdminPanelData();
+    }
+
+    function handleAdminQrFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { state.pendingAdminQr = ev.target.result; showToast('QR ready!'); };
+      reader.readAsDataURL(file);
+    }
+
+    async function addGatewayToPool(replaceAll) {
+      const upi = document.getElementById('adm-new-upi').value.trim();
+      if (!upi && !state.pendingAdminQr) { showToast('Enter UPI ID or QR photo.'); return; }
+      const entry = {
+        id: 'GW-' + Date.now(),
+        upiId: upi || (state.upiGateways[0]?.upiId || 'shivsena.vidisha@ybl'),
+        qrDataUrl: state.pendingAdminQr || ''
+      };
+      if (replaceAll) { state.upiGateways = [entry]; state.gatewayRotationIndex = 0; }
+      else state.upiGateways.push(entry);
+      state.pendingAdminQr = '';
+      document.getElementById('adm-new-upi').value = '';
+      saveState();
+      await broadcastEvent('GATEWAYS_SYNC', { upiGateways: state.upiGateways, adminPin: state.adminPin });
+      renderAdminPanelData();
+      showToast('QR/UPI Pool Updated & Synced!');
+    }
+
+    async function removeGatewayFromPool(idx) {
+      if (state.upiGateways.length <= 1) return;
+      state.upiGateways.splice(idx, 1);
+      saveState();
+      await broadcastEvent('GATEWAYS_SYNC', { upiGateways: state.upiGateways, adminPin: state.adminPin });
+      renderAdminPanelData();
+    }
+
+    async function updateAdminPassword() {
+      const newPin = document.getElementById('adm-change-pin-input').value.trim();
+      if (newPin.length < 4) { showToast('Min 4 chars.'); return; }
+      state.adminPin = newPin;
+      saveState();
+      await broadcastEvent('GATEWAYS_SYNC', { upiGateways: state.upiGateways, adminPin: state.adminPin });
+      document.getElementById('adm-change-pin-input').value = '';
+      showToast('Owner PIN Updated!');
+    }
+
+    function approveOrRejectDeposit(id, status) {
+      const item = state.recharges.find(r => r.id === id);
+      if (!item || item.status !== 'Pending') return;
+      item.status = status;
+      if (status === 'Approved' && state.users[item.userPhone]) {
+        state.users[item.userPhone].balance = (state.users[item.userPhone].balance || 0) + item.amount;
+        state.users[item.userPhone].approvedDeposit = (state.users[item.userPhone].approvedDeposit || 0) + item.amount;
+      }
+      saveState();
+      broadcastEvent('DEPOSIT_STATUS', { id, status });
+      renderAdminPanelData();
+      refreshAllUI();
+      showToast(`Deposit ${status}!`);
+    }
+
+    function approveOrRejectWithdraw(id, status) {
+      const item = state.withdrawals.find(w => w.id === id);
+      if (!item || item.status !== 'Pending') return;
+      item.status = status;
+      if (status === 'Rejected' && state.users[item.userPhone]) {
+        state.users[item.userPhone].balance = (state.users[item.userPhone].balance || 0) + item.amount;
+      }
+      saveState();
+      broadcastEvent('WITHDRAW_STATUS', { id, status });
+      renderAdminPanelData();
+      refreshAllUI();
+      showToast(`Payout ${status}!`);
+    }
+
+    function adminAdjustUserBalance(phone, delta) {
+      const u = state.users[phone];
+      if (!u) return;
+      u.balance = Math.max(0, (u.balance || 0) + delta);
+      saveState();
+      renderAdminPanelData();
+      refreshAllUI();
+    }
+
+    function adminReplyMessage(id) {
+      const msg = state.messages.find(m => m.id === id);
+      const inp = document.getElementById('adm-reply-input-' + id);
+      if (!msg || !inp || !inp.value.trim()) return;
+      msg.reply = inp.value.trim();
+      saveState();
+      broadcastEvent('MESSAGE_REPLY', { id, reply: msg.reply });
+      renderAdminPanelData();
+      showToast('Reply Sent!');
+    }
+
+    function renderAdminPanelData() {
+      setSafeText('adm-cnt-utr', state.recharges.filter(r => r.status === 'Pending').length);
+      setSafeText('adm-cnt-wd', state.withdrawals.filter(w => w.status === 'Pending').length);
+      setSafeText('adm-cnt-msg', state.messages.length);
+
+      const poolBox = document.getElementById('adm-gateway-pool-list');
+      if (poolBox) {
+        poolBox.innerHTML = state.upiGateways.map((g, i) => `
+          <div class="flex items-center justify-between p-2 rounded-xl bg-[#0F0221] border border-purple-500/30 text-xs">
+            <span class="font-black text-amber-300">QR #${i + 1}: ${g.upiId}</span>
+            <button onclick="removeGatewayFromPool(${i})" class="px-2 py-0.5 rounded bg-rose-600 text-[10px] font-black">Del</button>
+          </div>
+        `).join('');
+      }
+
+      const utrBox = document.getElementById('adm-sec-utr');
+      if (utrBox) {
+        utrBox.innerHTML = state.recharges.map(r => `
+          <div class="p-3 rounded-2xl bg-[#0F0221] border border-purple-500/30 text-xs space-y-1.5">
+            <div class="flex justify-between font-black"><span>${r.userName} (${r.userPhone})</span><span class="text-amber-300">₹${r.amount}</span></div>
+            <div class="px-2 py-1 rounded bg-cyan-500/15 text-cyan-200 text-[10px] font-bold">Received On: QR #${r.paidToSlot || 1} • ${r.paidToUpi || 'UPI'}</div>
+            <p class="font-mono text-[11px] text-purple-200">UTR: ${r.utr} • ${r.status}</p>
+            ${r.status === 'Pending' ? `<div class="flex gap-2"><button onclick="approveOrRejectDeposit('${r.id}','Approved')" class="flex-1 py-1.5 rounded-xl bg-emerald-600 font-black">Approve</button><button onclick="approveOrRejectDeposit('${r.id}','Rejected')" class="px-3 py-1.5 rounded-xl bg-rose-600 font-black">Reject</button></div>` : ''}
+          </div>
+        `).join('') || '<p class="text-xs text-center text-purple-300 py-4">No UTR deposits yet.</p>';
+      }
+
+      const wdBox = document.getElementById('adm-sec-wd');
+      if (wdBox) {
+        wdBox.innerHTML = state.withdrawals.map(w => `
+          <div class="p-3 rounded-2xl bg-[#0F0221] border border-purple-500/30 text-xs space-y-1.5">
+            <div class="flex justify-between font-black"><span>${w.userName} (${w.userPhone})</span><span class="text-emerald-400">₹${w.amount}</span></div>
+            <p class="text-[11px] text-purple-200">A/C: ${w.bankAcc} (${w.bankIfsc}) • ${w.status}</p>
+            ${w.status === 'Pending' ? `<div class="flex gap-2"><button onclick="approveOrRejectWithdraw('${w.id}','Paid')" class="flex-1 py-1.5 rounded-xl bg-emerald-600 font-black">Paid</button><button onclick="approveOrRejectWithdraw('${w.id}','Rejected')" class="px-3 py-1.5 rounded-xl bg-rose-600 font-black">Reject</button></div>` : ''}
+          </div>
+        `).join('') || '<p class="text-xs text-center text-purple-300 py-4">No payouts yet.</p>';
+      }
+
+      const inboxBox = document.getElementById('adm-sec-inbox');
+      if (inboxBox) {
+        inboxBox.innerHTML = state.messages.slice().reverse().map(m => `
+          <div class="p-3 rounded-2xl bg-[#0F0221] border border-purple-500/30 text-xs space-y-1.5">
+            <div class="flex justify-between font-black"><span class="text-amber-300">${m.userName} (${m.userPhone})</span><span>${m.timeStr}</span></div>
+            <p class="text-white">"${m.text}"</p>
+            ${m.reply ? `<p class="text-emerald-400 font-bold">Replied: ${m.reply}</p>` : ''}
+            <div class="flex gap-1.5"><input id="adm-reply-input-${m.id}" type="text" placeholder="Reply..." class="flex-1 bg-purple-950 rounded-xl px-2.5 py-1 text-white" /><button onclick="adminReplyMessage('${m.id}')" class="px-3 py-1 rounded-xl gold-rim-btn font-black">Reply</button></div>
+          </div>
+        `).join('') || '<p class="text-xs text-center text-purple-300 py-4">No messages yet.</p>';
+      }
+
+      const usersBox = document.getElementById('adm-users-list');
+      if (usersBox) {
+        usersBox.innerHTML = Object.values(state.users).map(u => `
+          <div class="p-2.5 rounded-2xl bg-[#0F0221] border border-purple-500/30 text-xs space-y-1">
+            <div class="flex justify-between font-black"><span>${u.name} (${u.phone})</span><span class="text-emerald-400">₹${(u.balance || 0).toFixed(2)}</span></div>
+            <div class="flex gap-1.5"><button onclick="adminAdjustUserBalance('${u.phone}',500)" class="px-2 py-1 rounded bg-emerald-600 text-[10px] font-black">+₹500</button><button onclick="adminAdjustUserBalance('${u.phone}',-9999999)" class="px-2 py-1 rounded bg-rose-600 text-[10px] font-black">Reset ₹0</button></div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function refreshAllUI() {
+      const user = getCurrentUser();
+      if (!user) return;
+      setSafeText('hdr-player-name', user.name);
+      setSafeText('hdr-uid', user.uid || '5045951');
+      setSafeText('hdr-balance', (user.balance || 0).toFixed(2));
+      setSafeText('fs-live-bal', (user.balance || 0).toFixed(2));
+      setSafeText('team-ref-code', user.refCode || 'CLB0000');
+      renderUserDepositHistory();
+      renderUserWithdrawHistory();
+    }
+
+    const BIG_WIN_FEED = [
+      '🏆 U3221633 • Dragon vs Tiger Big Win ₹10,200',
+      '🏎️ U37523 • Car Roulette Ferrari X20 Win ₹8,224',
+      '🚀 U3193083 • Crash Rocket 11.00x Win ₹16,500',
+      '💣 U2568803 • Treasure Mines Claim ₹6,400'
+    ];
+    let bigWinIdx = 0;
+    setInterval(() => {
+      bigWinIdx = (bigWinIdx + 1) % BIG_WIN_FEED.length;
+      setSafeText('live-bigwin-banner', BIG_WIN_FEED[bigWinIdx]);
+      setSafeText('live-online-count', (24780 + cryptoRandomInt(10, 320)).toLocaleString('en-IN'));
+    }, 2800);
+
+    window.addEventListener('load', async () => {
+      loadState();
+      if (state.currentUserPhone && state.users[state.currentUserPhone]) enterClubShell();
+      await syncFromCloud();
+      setInterval(syncFromCloud, 4000);
+    });
+  </script>
+</body>
+</html>
